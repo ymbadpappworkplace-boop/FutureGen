@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ui } from "@/lib/content";
+import { products, ui } from "@/lib/content";
 import { getLang, href } from "@/lib/i18n";
 import { siteConfig } from "@/lib/site";
 import { Icon } from "@/components/Icon";
 import { PageHeader } from "@/components/PageHeader";
 import { CourseExplorer } from "@/components/CourseExplorer";
+import { ProductCard } from "@/components/ProductCard";
+
+const NAS_PRODUCTS_URL = "https://nas.com/ymbafuturegen-academy/products";
 
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const lang = await getLang(params);
@@ -15,6 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 export default async function AcademyPage({ params }: { params: Promise<{ lang: string }> }) {
   const lang = await getLang(params);
   const t = ui.academy;
+  const tp = ui.products;
 
   return (
     <>
@@ -27,6 +31,31 @@ export default async function AcademyPage({ params }: { params: Promise<{ lang: 
       <section className="section">
         <div className="wrap">
           <CourseExplorer lang={lang} />
+        </div>
+      </section>
+
+      <section className="section pt-0">
+        <div className="wrap">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <h2 className="display text-3xl sm:text-4xl">{tp.title[lang]}</h2>
+            <p className="max-w-xl text-muted">{tp.intro[lang]}</p>
+          </div>
+
+          <ul className="mt-8 grid gap-6 md:grid-cols-2">
+            {products.map((p) => (
+              <li key={p.id}>
+                <ProductCard product={p} lang={lang} />
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8 flex flex-col gap-4 rounded-4xl border border-line bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-2xl text-sm text-muted">{tp.hostedNote[lang]}</p>
+            <a href={NAS_PRODUCTS_URL} target="_blank" rel="noopener noreferrer" className="btn btn-lamp">
+              <Icon name="globe" size={18} />
+              {tp.browseAll[lang]}
+            </a>
+          </div>
         </div>
       </section>
 

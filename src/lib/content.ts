@@ -244,6 +244,24 @@ export const ui = {
     ] as { icon: "cap" | "sparkles" | "users"; title: L; text: L }[],
     openDsms: { si: "DSMS හරහා පිවිසෙන්න", en: "Open in DSMS" },
   },
+  products: {
+    title: { si: "ඇකඩමියේ නිෂ්පාදන", en: "Academy products" },
+    intro: {
+      si: "පහත සෑම නිෂ්පාදනයක්ම Nas.io හි සත්කාරකත්වය දරයි. කාඩ්පත මත ක්ලික් කළ විට එය Nas.io හි නව ටැබයකින් විවෘත වේ.",
+      en: "Each product below is hosted on Nas.io. Click a card and it opens on Nas.io in a new tab.",
+    },
+    webview: { si: "Nas.io දර්ශනය", en: "Nas.io preview" },
+    items: { si: "අයිතම", en: "items" },
+    sections: { si: "කොටස්", en: "sections" },
+    free: { si: "නොමිලේ", en: "Free" },
+    getAccess: { si: "පිවිසුම ලබාගන්න", en: "Get access" },
+    open: { si: "Nas.io හි විවෘත කරන්න", en: "Open on Nas.io" },
+    hostedNote: {
+      si: "සියලුම නිෂ්පාදන Nas.com හි සත්කාරකත්වය දරන අතර, පිවිසුම ලබාගැනීමෙන් පසු Nas.io ගිණුමක් හරහා භාවිත කළ හැක.",
+      en: "All products are hosted on Nas.com and are used through a Nas.io account once you get access.",
+    },
+    browseAll: { si: "Nas.io හි සියල්ල බලන්න", en: "Browse all on Nas.io" },
+  },
   software: {
     title: { si: "DSMS", en: "DSMS" },
     subtitle: { si: "දහම් පාසල් කළමනාකරණ පද්ධතිය", en: "Dahampasal Management System" },
@@ -746,6 +764,68 @@ export const courses: Course[] = [
     level: "beginner",
     kind: "pdf",
     seed: 4,
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* Products (hosted on Nas.com)                                        */
+/* ------------------------------------------------------------------ */
+
+export type Product = {
+  id: string;
+  title: L;
+  description: L;
+  items: number;
+  sections?: number;
+  cover: string;
+  url: string;
+};
+
+export const products: Product[] = [
+  {
+    id: "ai-dhamma-guru-classroom",
+    title: { si: '"AI Dhamma Guru" දහම් පාසල් පංති කාමර සහායකයා', en: '“AI Dhamma Guru” Dahampasal Classroom Assistant' },
+    description: {
+      si: "1–10 ශ්‍රේණි, දහම් පාසල් අවසාන සහ ධර්මාචාර්ය විභාග සඳහා විෂය නිර්දේශයට පුහුණු කළ AI සහායකයන් 16ක්. කොටස් 4ක් යටතේ ලබාගත හැක.",
+      en: "16 AI assistants trained on the syllabus for Grades 1–10, the Dahampasal final and the Dhammacharya exam, organised into 4 sections.",
+    },
+    items: 16,
+    sections: 4,
+    cover: "https://d2oi1rqwb0pj00.cloudfront.net/community-images/folderItem/common/nio_1779426812385_22d26c84-2c62-453e-8c15-23929e1fb33c_GV_50.webp",
+    url: "https://nas.com/ymbafuturegen-academy/digital-files/ai-dhamma-guru-1",
+  },
+  {
+    id: "futuregen-scholarship",
+    title: { si: "YMBA FutureGen ශිෂ්‍යත්ව සහායකයා", en: "YMBA FutureGen Scholarship Assistant" },
+    description: {
+      si: "5 ශ්‍රේණිය ශිෂ්‍යත්ව විභාගයට සූදානම් වන සිසුන් සඳහා FutureGen AI සහායකයා සහ අධ්‍යයන ද්‍රව්‍ය.",
+      en: "A FutureGen AI assistant and study material for students preparing for the Grade 5 scholarship examination.",
+    },
+    items: 2,
+    cover: "https://d2oi1rqwb0pj00.cloudfront.net/community-images/folderItem/common/nio_1781680122035_259f418a-a2ab-43ec-864c-052c37be20b0_GV_50.webp",
+    url: "https://nas.com/ymbafuturegen-academy/digital-files/futuregen-",
+  },
+  {
+    id: "teacher-certificate-exam",
+    title: { si: '"AI Dhamma Guru" දහම් පාසල් ගුරු සහතික පත්‍ර විභාග සහායකයා', en: "“AI Dhamma Guru” Dahampasal Teacher Certificate Exam Assistant" },
+    description: {
+      si: "දහම් පාසල් ගුරු සහතික පත්‍ර විභාගයට සූදානම් වන ගුරුවරුන් සඳහා AI සහායකයා සහ ප්‍රශ්න පත්‍ර විශ්ලේෂණ.",
+      en: "An AI assistant and paper analysis for teachers preparing for the Dahampasal teacher certificate examination.",
+    },
+    items: 2,
+    cover: "https://d2oi1rqwb0pj00.cloudfront.net/community-images/folderItem/common/nio_1781682000493_ade2c6ab-abf1-4ad2-bc8b-be24719f2e28_GV_50.webp",
+    url: "https://nas.com/ymbafuturegen-academy/digital-files/ai-dhamma-guru-",
+  },
+  {
+    id: "adult-dahampasal",
+    title: { si: '"AI Dhamma Guru" වැඩිහිටි දහම් පාසල', en: "“AI Dhamma Guru” Adult Dahampasal" },
+    description: {
+      si: "වැඩිහිටි දහම් පාසල් සිසුන් සඳහා විෂය නිර්දේශයට පුහුණු කළ AI සහායකයා.",
+      en: "An AI assistant trained on the syllabus for adult Dahampasal students.",
+    },
+    items: 1,
+    cover: "https://d2oi1rqwb0pj00.cloudfront.net/community-images/folderItem/common/nio_1783131954956_f89508dd-b4b3-4490-95ea-5587d5cd0d03_GV_50.webp",
+    url: "https://nas.com/ymbafuturegen-academy/digital-files/ai-dhamma-guru--1",
   },
 ];
 
