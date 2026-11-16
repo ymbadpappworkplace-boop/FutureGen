@@ -368,11 +368,133 @@ export const ui = {
     follow: { si: "අප සමඟ රැඳී සිටින්න", en: "Follow along" },
   },
   about: {
-    title: { si: "FutureGen ගැන", en: "About FutureGen" },
+    title: { si: "අපේ කතාව", en: "Our Story" },
     intro: {
-      si: "FutureGen යනු කොළඹ තරුණ බෞද්ධ සංගමයේ තාක්ෂණය සහ අධ්‍යාපනය මුල් කරගත් ව්‍යාපෘතියයි.",
-      en: "FutureGen is the technology and education initiative of the Colombo Young Men's Buddhist Association.",
+      si: "2023 දී කුඩා අදහසකින් ඇරඹුණු ගමනක්, අද ලංකාව පුරා දහම් පාසල්, සිසුන් සහ ගුරුවරුන් එක් කරන ඩිජිටල් වේදිකාවක් බවට පත්ව තිබේ.",
+      en: "What began as a small idea in 2023 is now a digital platform connecting Dahampasals, students and teachers across Sri Lanka.",
     },
+    founded: { si: "2023 සිට", en: "Since 2023" },
+    journeyCta: { si: "ගමන බලන්න", en: "Follow the journey" },
+    chapterLabel: { si: "පරිච්ඡේදය 01 · ආරම්භය", en: "Chapter 01 · The beginning" },
+    stats: [
+      { value: "2023", label: { si: "ඇරඹුණු වර්ෂය", en: "The year we began" } },
+      { value: "16", label: { si: "AI දහම් ගුරු සහායකයන්", en: "AI Dhamma Guru assistants" } },
+      { value: "4", label: { si: "Nas.io නිෂ්පාදන", en: "Products on Nas.io" } },
+      { value: "1", label: { si: "එකම වේදිකාව", en: "Connected platform" } },
+    ] as { value: string; label: L }[],
+    storyLabel: { si: "එය ඇරඹුණේ 2023 දී", en: "It started in 2023" },
+    storyLead: {
+      si: "අපි පටන් ගත්තේ ප්‍රශ්නයකින්. අවුරුදු දහස් ගණනක් තිස්සේ පරම්පරාවෙන් පරම්පරාවට ගෙන ආ දහම් අධ්‍යාපනය, අද ජීවත් වන ලෝකයට ගැළපෙන්නේ කොහොමද?",
+      en: "We started with a question: how do we bring a tradition of Dhamma education, carried across thousands of years, into the world we live in today?",
+    },
+    storyText: {
+      si: "2023 දී කොළඹ තරුණ බෞද්ධ සංගමය තුළින් FutureGen උපත ලැබීය. අපගේ අරමුණ තනි එකක් පමණි — ඩිජිටල් මෙවලම් හරහා දහම් අධ්‍යාපනය සරල, ප්‍රවේශ්‍ය සහ තරුණ පරපුරට ආකර්ෂණීය කිරීම.",
+      en: "In 2023, FutureGen was born within the Colombo Young Men's Buddhist Association. Our purpose was simple: use digital tools to make Dhamma education simpler, more accessible and more engaging for a new generation.",
+    },
+    timelineTitle: { si: "ගමනේ සන්ධිස්ථාන", en: "Milestones on the journey" },
+    timelineIntro: {
+      si: "එක් පියවරකින් තවත් පියවරක් — අපි ගිය දුර.",
+      en: "One step at a time — the road we have travelled.",
+    },
+    chapters: [
+      {
+        year: { si: "2023", en: "2023" },
+        icon: "sparkles",
+        title: { si: "පළමු අදහස", en: "The first spark" },
+        text: {
+          si: "දහම් පාසල් අධ්‍යාපනය ඩිජිටල් යුගයට රැගෙන එන අදහසක් සමඟ FutureGen ඇරඹුණි. කුඩා කණ්ඩායමක්, ලොකු සිහිනයක්.",
+          en: "FutureGen began with an idea: bring Dahampasal education into the digital age. A small team, with a big dream.",
+        },
+      },
+      {
+        year: { si: "2023", en: "2023" },
+        icon: "smartphone",
+        title: { si: "දහම් පාසල් ඇප් එක", en: "The Dahampasal app" },
+        text: {
+          si: "DSMS (දහම් පාසල් කළමනාකරණ පද්ධතිය) නිර්මාණය කළෙමු. පැමිණීම, ප්‍රතිඵල, දැනුම්දීම් සහ සිසු වාර්තා එකම ඇප් එකකින් — ගුරුවරුන්ගේ කාලය ඉතිරි කරමින්.",
+          en: "We built DSMS, the Dahampasal Management System: attendance, results, notices and student records in one app, giving teachers their time back.",
+        },
+      },
+      {
+        year: { si: "ඉන් පසු", en: "Since then" },
+        icon: "chart",
+        title: { si: "නිතර අලුත් වෙමින්", en: "Always evolving" },
+        text: {
+          si: "අවුරුදු ගණනක් තිස්සේ ගුරුවරුන්ගේ හඬට සවන් දී, අලුත් විශේෂාංග එකතු කරමින් ඇප් එක දිගටම වර්ධනය කළෙමු.",
+          en: "Year after year we listened to teachers and kept adding new features, growing the app alongside the schools it serves.",
+        },
+      },
+      {
+        year: { si: "Nas.io", en: "Nas.io" },
+        icon: "cap",
+        title: { si: "පාඨමාලා සහ අභියෝග", en: "Courses and challenges" },
+        text: {
+          si: "FutureGen ඇකඩමිය හරහා Nas.io මත AI සහාය ඇති පාඨමාලා සහ අභියෝග දියත් කළෙමු — සිසුන්, වෘත්තීය නියුක්ත අය සහ දහම් පාසල් ගුරුවරුන් සඳහා.",
+          en: "Through FutureGen Academy we launched AI-assisted courses and challenges on Nas.io — for students, working professionals and Dhamma school teachers.",
+        },
+      },
+      {
+        year: { si: "අද", en: "Today" },
+        icon: "globe",
+        title: { si: "සියල්ල එකම තැනක", en: "Everything in one place" },
+        text: {
+          si: "මෘදුකාංග, ඇකඩමිය, ප්‍රජාව සහ පිංකම් — වෙන් වෙන් මෙවලම් නොව, එකිනෙකට සම්බන්ධ එකම වේදිකාවක් බවට පත්ව ඇත.",
+          en: "Software, academy, community and merit-making events are no longer separate tools — they are becoming one connected platform.",
+        },
+      },
+      {
+        year: { si: "ඉදිරියේ", en: "Next" },
+        icon: "heart",
+        title: { si: "ලංකාවෙන් ලෝකයට", en: "From Sri Lanka to the world" },
+        text: {
+          si: "අපගේ ගමනේ අවසානය ලංකාව නොවේ. ලෝකයේ ඕනෑම තැනක සිටින ඕනෑම කෙනෙකුට දහම් අධ්‍යාපනය නවීන ආකාරයෙන් ලබා දීමයි.",
+          en: "Sri Lanka is not the end of this journey. Our goal is to make Dhamma education available, in a modern way, to anyone, anywhere in the world.",
+        },
+      },
+    ] as { year: L; icon: "sparkles" | "smartphone" | "chart" | "cap" | "globe" | "heart"; title: L; text: L }[],
+    audienceTitle: { si: "අපි ගොඩනඟන්නේ කා වෙනුවෙන්ද", en: "Who we build for" },
+    audienceIntro: {
+      si: "එකම දහම, වෙනස් ජීවිත. එක් එක් කෙනාට තමන්ගේ අවශ්‍යතාවට ගැළපෙන ආකාරයෙන් ඉගෙන ගැනීමට ඉඩ දීම අපගේ අරමුණයි.",
+      en: "One Dhamma, many lives. Our aim is to let each person learn in the way that fits their own life.",
+    },
+    audiences: [
+      {
+        icon: "cap",
+        title: { si: "සිසුන්", en: "Students" },
+        text: {
+          si: "1 ශ්‍රේණියේ සිට ධර්මාචාර්ය දක්වා — ඔබ සමඟ ඉගෙන ගන්නා AI සහායකයන් සහ පාඨමාලා.",
+          en: "From Grade 1 to Dhammacharya — AI assistants and courses that learn along with you.",
+        },
+      },
+      {
+        icon: "chart",
+        title: { si: "වෘත්තීය නියුක්ත අය", en: "Working professionals" },
+        text: {
+          si: "වැඩ කරන දින අතරේ තමන්ගේ වේගයට දහම ඉගෙන ගැනීමට කෙටි පාඩම් සහ AI මඟපෙන්වීම්.",
+          en: "Short lessons and AI guidance that fit around a working day.",
+        },
+      },
+      {
+        icon: "users",
+        title: { si: "දහම් පාසල් ගුරුවරු", en: "Dhamma school teachers" },
+        text: {
+          si: "සෑම පන්තියක්ම ශක්තිමත් කරන මෙවලම්, ද්‍රව්‍ය සහ ගුරු සහායකයන්.",
+          en: "Tools, material and teaching assistants that make every class stronger.",
+        },
+      },
+    ] as { icon: "cap" | "chart" | "users"; title: L; text: L }[],
+    platformTitle: { si: "එක් වේදිකාවක්. සියල්ල එකට.", en: "One platform. Everything together." },
+    platformText: {
+      si: "අපි ගොඩනඟන්නේ තනි වේදිකාවක් — දහම් පාසල් කළමනාකරණය, AI පාඨමාලා, ප්‍රජාව සහ පිංකම් එකට එක් වන තැනක්. එක් එක් කොටස වෙන වෙනම වැඩ කරන අතර, එකට එක් වූ විට සම්පූර්ණ අත්දැකීමක් ලබා දෙයි.",
+      en: "We are building one platform — a place where Dahampasal management, AI-powered courses, community and merit-making come together. Each piece works on its own, and together they form one complete experience.",
+    },
+    platformPills: [
+      { si: "DSMS මෘදුකාංගය", en: "DSMS software" },
+      { si: "FutureGen ඇකඩමිය", en: "FutureGen Academy" },
+      { si: "AI සහායකයන්", en: "AI assistants" },
+      { si: "ප්‍රජාව", en: "Community" },
+      { si: "පිංකම්", en: "Events" },
+    ] as L[],
     mission: { si: "අපගේ මෙහෙවර", en: "Our mission" },
     missionText: {
       si: "ලාංකීය බෞද්ධ අධ්‍යාපනය ශක්තිමත් කරමින්, පරපුර අතර පාලමක් නිර්මාණය කිරීම.",
@@ -380,8 +502,8 @@ export const ui = {
     },
     vision: { si: "අපගේ දැක්ම", en: "Our vision" },
     visionText: {
-      si: "අතීත ප්‍රඥාව ඩිජිටල් අනාගතයකට රැගෙන යාම.",
-      en: "To carry the wisdom of the past into a digital future.",
+      si: "අතීත ප්‍රඥාව ඩිජිටල් අනාගතයකට රැගෙන යාම — ලංකාවෙන් ලෝකයට.",
+      en: "To carry the wisdom of the past into a digital future — from Sri Lanka to the world.",
     },
     valuesTitle: { si: "අපගේ අගයන්", en: "What we stand for" },
     values: [
@@ -407,6 +529,14 @@ export const ui = {
         },
       },
     ],
+    closingLabel: { si: "අපගේ ගමන", en: "The journey ahead" },
+    closingTitle: { si: "දහම් අධ්‍යාපනය — ලංකාවෙන් ලෝකයට", en: "Dhamma education — from Sri Lanka to the world" },
+    closingText: {
+      si: "අපි තාක්ෂණය ගොඩනඟන්නේ තාක්ෂණය වෙනුවෙන් නොව, දහම ජීවත් වන පරපුරක් වෙනුවෙනි. ඔබත් මේ ගමනට එක්වන්න.",
+      en: "We do not build technology for its own sake. We build it so the Dhamma keeps living from generation to generation. Join us on the journey.",
+    },
+    ctaAcademy: { si: "ඇකඩමිය ගවේෂණය කරන්න", en: "Explore the Academy" },
+    ctaJoin: { si: "අප හා එක්වන්න", en: "Join us" },
   },
   donate: {
     title: { si: "පරිත්‍යාග", en: "Donate" },
