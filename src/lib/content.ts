@@ -502,6 +502,28 @@ export const ui = {
       },
     ] as { icon: "heart" | "users" | "book"; title: L; text: L; path: string; cta: L }[],
     follow: { si: "අප සමඟ රැඳී සිටින්න", en: "Follow along" },
+    eyebrow: { si: "YMBA FutureGen ප්‍රජාව", en: "The YMBA FutureGen community" },
+    heroJoin: { si: "ප්‍රජාවට එක්වන්න", en: "Join the community" },
+    heroMeet: { si: "සාමාජිකයින් හමුවන්න", en: "Meet the members" },
+    stats: {
+      members: { si: "සාමාජිකයින්", en: "Members" },
+      groups: { si: "සාමාජික කාණ්ඩ", en: "Member groups" },
+      priests: { si: "නායක හිමිවරු", en: "Chief priests" },
+      ambassadors: { si: "තානාපතිවරු", en: "Ambassadors" },
+    },
+    guided: { si: "මඟ පෙන්වන්නේ", en: "Guided by" },
+    directoryKicker: { si: "අපේ මිනිසුන්", en: "Our people" },
+    directoryTitle: { si: "වෙනස මෙහෙයවන මුහුණු", en: "The faces behind the change" },
+    directoryText: {
+      si: "උපදේශකයින්, සංඝරත්නය, අධ්‍යක්ෂ මණ්ඩලය සහ තානාපතිවරු: කාණ්ඩය අනුව පෙරන්න හෝ නමින් සොයන්න.",
+      en: "Advisors, the Maha Sangha, the board and our ambassadors: filter by group or search by name.",
+    },
+    waysKicker: { si: "සම්බන්ධ වන්න", en: "Get involved" },
+    waysTitle: { si: "ඔබටත් මෙම ගමනේ කොටස්කරුවෙකු විය හැක", en: "There is a place for you here" },
+    followText: {
+      si: "පිංකම්, සජීවී වැඩසටහන් සහ නව ලිපි ගැන මුලින්ම දැනගන්න.",
+      en: "Be the first to hear about pujas, live programmes and new articles.",
+    },
   },
   about: {
     title: { si: "අපේ කතාව", en: "Our Story" },
@@ -766,6 +788,9 @@ export const ui = {
     explore: { si: "ගවේෂණය", en: "Explore" },
     connect: { si: "සම්බන්ධ වන්න", en: "Connect" },
     rights: { si: "සියලු හිමිකම් ඇවිරිණි.", en: "All rights reserved." },
+    more: { si: "තවත් පෙන්වන්න", en: "More" },
+    less: { si: "අඩුවෙන් පෙන්වන්න", en: "Less" },
+    top: { si: "ඉහළට යන්න", en: "Back to top" },
   },
 };
 

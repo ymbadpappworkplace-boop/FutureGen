@@ -245,23 +245,61 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       {/* ───────── Join ───────── */}
       <section className="pb-10 pt-4">
         <div className="wrap">
-          <div className="relative isolate overflow-hidden rounded-[2rem] border border-[#e9b84d] bg-gradient-to-br from-[#fff0bf] via-[#ffda77] to-[#edb03d] px-7 py-10 text-[#38131a] shadow-[0_24px_60px_-35px_rgba(166,104,10,0.55)] sm:rounded-5xl sm:px-12 sm:py-12">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white to-transparent" />
-            <Wheel className="pointer-events-none absolute -bottom-24 -right-16 h-80 w-80 text-[#a16414] opacity-[0.08]" />
-            <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
-              <div className="max-w-2xl">
-                <span aria-hidden="true" className="mb-6 grid h-12 w-12 place-items-center rounded-2xl border border-white/60 bg-white/35 text-[#68151e] shadow-sm"><Icon name="users" size={24} /></span>
-                <h2 className="display text-3xl sm:text-4xl lg:text-5xl">{t.ctaTitle[lang]}</h2>
-                <p className="mt-4 max-w-lg text-base leading-relaxed text-[#38131a]/75 sm:text-lg">{t.ctaText[lang]}</p>
-              </div>
-              <div className="shrink-0 lg:border-l lg:border-[#8a561c]/20 lg:py-8 lg:pl-12">
-                <Link href={href(lang, "/join")} className="group inline-flex min-h-14 items-center justify-between gap-8 rounded-full border border-white/15 bg-[#4c101a] px-7 py-4 font-semibold text-[#fff5dd] shadow-[0_10px_24px_-12px_rgba(76,16,26,0.65)] transition-colors hover:bg-[#68151e] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#4c101a]">
-                  {t.ctaButton[lang]}
-                  <Icon name="arrowRight" size={20} className="transition-transform motion-safe:group-hover:translate-x-1" />
-                </Link>
+          <Reveal>
+            <div className="relative isolate overflow-hidden rounded-[2rem] border border-[#e9b84d]/40 bg-gradient-to-br from-[#6e1219] via-[#4a0b10] to-[#1f0507] px-7 py-12 text-[#fff1d6] shadow-[0_40px_90px_-40px_rgba(92,15,20,0.8)] sm:rounded-5xl sm:px-14 sm:py-16">
+              {/* ambience */}
+              <div aria-hidden="true" className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-[#ffd978] to-transparent" />
+              <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[#f3a51d]/25 blur-3xl" />
+              <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 right-1/4 h-72 w-72 rounded-full bg-[#c9650a]/20 blur-3xl" />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.18] [background-image:radial-gradient(#ffd978_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_70%_50%,black,transparent_70%)]" />
+
+              <div className="relative grid items-center gap-12 lg:grid-cols-[1.2fr_1fr]">
+                <div>
+                  <span aria-hidden="true" className="mb-7 grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-[#ffd978] to-[#f3a51d] text-[#4a0b10] shadow-[0_10px_30px_-8px_rgba(243,165,29,0.7)] ring-4 ring-white/10">
+                    <Icon name="users" size={26} />
+                  </span>
+                  <h2 className="display text-4xl leading-tight sm:text-5xl lg:text-6xl">
+                    <span className="bg-gradient-to-r from-[#fff1d6] via-[#ffd978] to-[#f3a51d] bg-clip-text text-transparent">{t.ctaTitle[lang]}</span>
+                  </h2>
+                  <p className="mt-5 max-w-lg text-lg leading-relaxed text-[#fff1d6]/75">{t.ctaText[lang]}</p>
+                  <Link
+                    href={href(lang, "/join")}
+                    className="group relative mt-9 inline-flex min-h-14 items-center gap-6 overflow-hidden rounded-full bg-gradient-to-r from-[#ffd978] to-[#f3a51d] py-2 pl-8 pr-2 text-lg font-bold text-[#3a0a0e] shadow-[0_14px_40px_-12px_rgba(243,165,29,0.75)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_50px_-12px_rgba(243,165,29,0.9)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffd978]"
+                  >
+                    <span aria-hidden="true" className="absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/40 blur-md transition-all duration-700 group-hover:left-[120%]" />
+                    <span className="relative">{t.ctaButton[lang]}</span>
+                    <span className="relative grid h-11 w-11 place-items-center rounded-full bg-[#3a0a0e] text-[#ffd978] transition-transform duration-300 motion-safe:group-hover:translate-x-1">
+                      <Icon name="arrowRight" size={20} />
+                    </span>
+                  </Link>
+                </div>
+
+                {/* orbiting community around YMBA */}
+                <div aria-hidden="true" className="relative mx-auto hidden aspect-square w-full max-w-[20rem] sm:block">
+                  <Wheel className="spin-slow absolute inset-0 h-full w-full text-[#ffd978] opacity-[0.07]" />
+                  <div className="absolute inset-[6%] rounded-full border border-dashed border-[#ffd978]/25" />
+                  <div className="absolute inset-[24%] rounded-full border border-[#ffd978]/20" />
+                  <div className="spin-slow absolute inset-[6%]">
+                    {[0, 72, 144, 216, 288].map((deg, i) => (
+                      <span
+                        key={deg}
+                        className="absolute left-1/2 top-1/2 grid h-11 w-11 place-items-center rounded-full text-white shadow-lg ring-2 ring-[#4a0b10]"
+                        style={{
+                          transform: `rotate(${deg}deg) translateY(-${8.8}rem) rotate(-${deg}deg) translate(-50%, -50%)`,
+                          background: ["#3b78e8", "#35958a", "#d9648d", "#f3a51d", "#8b6cf0"][i],
+                        }}
+                      >
+                        <Icon name={i % 2 ? "user" : "heart"} size={18} />
+                      </span>
+                    ))}
+                  </div>
+                  <div className="absolute inset-[34%] grid place-items-center rounded-full bg-gradient-to-br from-[#ffd978] to-[#c9650a] p-4 text-[#3a0a0e] shadow-[0_0_0_10px_rgba(255,217,120,0.12),0_0_60px_rgba(243,165,29,0.55)]">
+                    <Wheel className="spin-slow h-full w-full" />
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </>
