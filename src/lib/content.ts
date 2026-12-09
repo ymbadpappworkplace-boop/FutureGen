@@ -174,6 +174,140 @@ export const ui = {
       m: { si: "මිනිත්තු", en: "Min" },
       s: { si: "තත්පර", en: "Sec" },
     },
+    eyebrow: { si: "භක්තියෙන් එක්වන අපේ ප්‍රජාව", en: "A community gathering in devotion" },
+    next: { si: "ඊළඟ වැඩසටහන", en: "Coming up next" },
+    hub: {
+      eyebrow: { si: "අපගේ වැඩසටහන්", en: "Our programmes" },
+      title: { si: "ඔබට ගැළපෙන වැඩසටහන තෝරන්න", en: "Find your way to take part" },
+      intro: {
+        si: "දිස්ත්‍රික් මට්ටමේ එක්වීම්, ලොව පුරා සිටින සැමට එක්විය හැකි Zoom වැඩසටහන සහ තෙසැත්තෑ ඥාන ආශිර්වාද මහා පූජාව.",
+        en: "Gatherings in your district, a Zoom programme open to every country, and the Thesaththa Gnana Ashirwada Maha Puja.",
+      },
+    },
+    tracks: {
+      district: {
+        label: { si: "01", en: "01" },
+        title: { si: "දිස්ත්‍රික් වැඩසටහන්", en: "District Events" },
+        text: { si: "ඔබේ ප්‍රදේශයේම පැවැත්වෙන දහම්, අධ්‍යාපන සහ ප්‍රජා වැඩසටහන්.", en: "Dhamma, education and community programmes held close to home." },
+        cta: { si: "වැඩසටහන් බලන්න", en: "See district events" },
+      },
+      worldwide: {
+        label: { si: "02", en: "02" },
+        title: { si: "FutureGen ලෝක ව්‍යාප්ත වැඩසටහන", en: "FutureGen World Wide Event" },
+        text: { si: "ලොව ඕනෑම තැනක සිට Zoom හරහා එක්වන්න.", en: "Join from anywhere in the world, live on Zoom." },
+        cta: { si: "වැඩසටහනට පිවිසෙන්න", en: "Open the event page" },
+        badge: { si: "Zoom · දෙසැම්බර් 18", en: "On Zoom · 18 December" },
+      },
+      puja: {
+        label: { si: "03", en: "03" },
+        title: { si: "තෙසැත්තෑ ඥාන ආශිර්වාද මහා පූජාව", en: "Thesaththa Gnana Ashirwada Maha Puja" },
+        text: { si: "ගංවතුර හා නායයෑම් විපතට පත් සැමට පිං පැමිණවීමේ සහ සහන සැලසීමේ පිංකම් මාලාව.", en: "Merit and relief for everyone affected by the floods and landslides." },
+        cta: { si: "පිංකම් මාලාව බලන්න", en: "View the puja series" },
+      },
+    },
+    district: {
+      eyebrow: { si: "01 · දිස්ත්‍රික් වැඩසටහන්", en: "01 · District Events" },
+      title: { si: "ඔබේ ප්‍රදේශයේ FutureGen", en: "FutureGen in your district" },
+      intro: {
+        si: "දිවයින පුරා දිස්ත්‍රික්කවල පැවැත්වෙන ඉදිරි සහ පසුගිය වැඩසටහන්.",
+        en: "Upcoming and past programmes held in districts across the island.",
+      },
+      empty: {
+        si: "දැනට දිස්ත්‍රික් වැඩසටහන් සැලසුම් කර නැත. ඔබේ ප්‍රදේශයේ එකක් සංවිධානය කිරීමට අප සමඟ එක්වන්න.",
+        en: "No district events are scheduled yet. Help us bring one to your area.",
+      },
+      hostTitle: { si: "ඔබේ දිස්ත්‍රික්කයට FutureGen ගෙන එන්න", en: "Bring FutureGen to your district" },
+      hostText: {
+        si: "ඔබේ විහාරස්ථානයේ, දහම් පාසලේ හෝ ප්‍රජා ශාලාවේ වැඩසටහනක් පැවැත්වීමට අපව සම්බන්ධ කරගන්න.",
+        en: "Host a programme at your temple, Dhamma school or community hall. Tell us where, and we will plan it with you.",
+      },
+      hostCta: { si: "අප අමතන්න", en: "Get in touch" },
+    },
+    puja: {
+      eyebrow: { si: "03 · මහා පූජාව", en: "03 · Maha Puja" },
+      open: { si: "සම්පූර්ණ පිංකම් මාලාව බලන්න", en: "Show the full programme" },
+      close: { si: "සඟවන්න", en: "Hide the programme" },
+      details: { si: "පිංකම් විස්තර", en: "Puja details" },
+      arahants: { si: "මහා රහතන් වහන්සේලා සිහි කරමින්", en: "In remembrance of the great Arahants" },
+    },
+    worldwide: {
+      metaTitle: { si: "FutureGen ලෝක ව්‍යාප්ත වැඩසටහන · Zoom", en: "FutureGen World Wide Event · Live on Zoom" },
+      eyebrow: { si: "සජීවීව Zoom හරහා", en: "Live on Zoom" },
+      title: { si: "FutureGen ලෝක ව්‍යාප්ත වැඩසටහන", en: "FutureGen World Wide Event" },
+      intro: {
+        si: "ශ්‍රී ලංකාවේ සිට ලෝකයේ සෑම අස්සක් මුල්ලක් දක්වාම විසිරී සිටින FutureGen ප්‍රජාව එකම තිරයක් ඉදිරියේ එක්වන සන්ධ්‍යාවක්.",
+        en: "One evening when the FutureGen community, from Sri Lanka to every corner of the world, meets on a single screen.",
+      },
+      join: { si: "Zoom හරහා එක්වන්න", en: "Join on Zoom" },
+      live: { si: "සජීවී", en: "Live" },
+      day: { si: "දිවා කාලය", en: "Daytime" },
+      night: { si: "රාත්‍රී කාලය", en: "Night-time" },
+      nextDay: { si: "ඊළඟ දිනය", en: "Next day" },
+      requestLink: { si: "Zoom සබැඳිය ඉල්ලන්න", en: "Request the Zoom link" },
+      requestMessage: {
+        si: "FutureGen ලෝක ව්‍යාප්ත වැඩසටහනේ Zoom සබැඳිය ලබා දෙන්න.",
+        en: "Please send me the Zoom link for the FutureGen World Wide Event.",
+      },
+      linkSoon: {
+        si: "Zoom සබැඳිය වැඩසටහනට පෙර මෙහි පළ කෙරේ.",
+        en: "The Zoom link will be posted here before the event.",
+      },
+      when: { si: "දිනය සහ වේලාව", en: "Date and time" },
+      sriLanka: { si: "ශ්‍රී ලංකා වේලාව", en: "Sri Lanka time" },
+      platform: { si: "වේදිකාව", en: "Platform" },
+      platformValue: { si: "Zoom · නොමිලේ, ඕනෑම රටක සිට", en: "Zoom · free, from any country" },
+      back: { si: "සියලු පිංකම්", en: "All events" },
+      aboutEyebrow: { si: "වැඩසටහන ගැන", en: "About the event" },
+      aboutTitle: { si: "දුර නොතකා එක් ප්‍රජාවක්", en: "One community, however far apart" },
+      about: {
+        si: [
+          "විදේශගතව ජීවත් වන ශ්‍රී ලාංකිකයන්, ශිෂ්‍යයන් සහ පවුල් බොහොමයකට සිය මව්බිමේ දහම් හා ප්‍රජා කටයුතු සමඟ නිරතුරුව සම්බන්ධ වීමට අවස්ථාව නැත. FutureGen ලෝක ව්‍යාප්ත වැඩසටහන එම දුර අඩු කිරීමට ගන්නා උත්සාහයකි.",
+          "කොළඹ YMBA සමඟ එක්ව, රටවල් රැසක සිටින තරුණ තරුණියන්, දෙමාපියන් සහ ගුරුවරුන් එකම සජීවී සැසියකට එක් කරමින්, දහම, අධ්‍යාපනය සහ සේවය පිළිබඳ අපගේ ගමන බෙදා ගනිමු.",
+        ],
+        en: [
+          "Many Sri Lankans living abroad, from students to whole families, rarely get to share in the Dhamma and community life of home. The FutureGen World Wide Event is our way of closing that distance.",
+          "Together with the Colombo YMBA, we bring young people, parents and teachers from many countries into one live session to share where FutureGen is heading in Dhamma, education and service.",
+        ],
+      },
+      agendaTitle: { si: "වැඩසටහන් පෙළ", en: "Programme" },
+      agenda: [
+        { si: "පිළිගැනීම සහ පංචශීලය", en: "Welcome and observance of the Five Precepts" },
+        { si: "ආශිර්වාද දේශනය", en: "Blessing and Dhamma talk" },
+        { si: "FutureGen ගමන: අධ්‍යාපනය, DSMS සහ ඇකඩමිය", en: "The FutureGen journey: education, DSMS and the Academy" },
+        { si: "ලොව පුරා සාමාජිකයන්ගේ අදහස්", en: "Voices from members around the world" },
+        { si: "ප්‍රශ්න සහ පිළිතුරු, පින් අනුමෝදනාව", en: "Questions, answers and sharing of merit" },
+      ],
+      zonesTitle: { si: "ඔබේ රටේ වේලාව", en: "Time where you are" },
+      zonesIntro: {
+        si: "වැඩසටහන ආරම්භ වන්නේ ශ්‍රී ලංකා වේලාවෙනි. ප්‍රධාන නගරවල අනුරූප වේලාවන් පහත දැක්වේ.",
+        en: "The event starts on Sri Lanka time. Here is the start time in some of the cities where our community lives.",
+      },
+      stepsTitle: { si: "එක්වන ආකාරය", en: "How to join" },
+      steps: [
+        {
+          title: { si: "Zoom ස්ථාපනය කරන්න", en: "Install Zoom" },
+          text: { si: "ජංගම දුරකථනයට, පරිගණකයට හෝ බ්‍රවුසරයෙන් Zoom භාවිත කළ හැක.", en: "Use the Zoom app on your phone or computer, or join from a web browser." },
+        },
+        {
+          title: { si: "සබැඳිය ලබා ගන්න", en: "Get the link" },
+          text: { si: "මෙම පිටුවෙන් හෝ WhatsApp හරහා Zoom සබැඳිය ලබා ගන්න.", en: "Open the Zoom link from this page, or ask for it on WhatsApp." },
+        },
+        {
+          title: { si: "මිනිත්තු 10කට පෙර එක්වන්න", en: "Join 10 minutes early" },
+          text: { si: "ශබ්දය නිහඬ කර, ඔබේ නම සහ රට සමඟ පිවිසෙන්න.", en: "Mute your microphone and enter with your name and country." },
+        },
+      ],
+      shareTitle: { si: "මෙම ආරාධනය බෙදා ගන්න", en: "Share the invitation" },
+      shareText: {
+        si: "විදේශගත ඔබේ ඥාතීන්ට සහ මිතුරන්ට මෙම වැඩසටහන ගැන දන්වන්න.",
+        en: "Let family and friends abroad know about the event.",
+      },
+      shareWhatsApp: { si: "WhatsApp හරහා බෙදන්න", en: "Share on WhatsApp" },
+      shareMessage: {
+        si: "FutureGen ලෝක ව්‍යාප්ත වැඩසටහන, දෙසැම්බර් 18, Zoom හරහා. විස්තර:",
+        en: "FutureGen World Wide Event, 18 December, live on Zoom. Details:",
+      },
+    },
   },
   blog: {
     title: { si: "බ්ලොග්", en: "Blog" },
@@ -639,8 +773,12 @@ export const ui = {
 /* Events                                                              */
 /* ------------------------------------------------------------------ */
 
+/** Which section of the events page an event belongs to. */
+export type EventProgramme = "district" | "puja";
+
 export type EventItem = {
   slug: string;
+  programme: EventProgramme;
   date: string; // ISO with Sri Lanka offset
   title: L;
   venue: L;
@@ -648,12 +786,15 @@ export type EventItem = {
   story: Record<Lang, string[]>;
   quote?: L;
   seed: number;
+  /** Optional photo in public/ shown on the event card instead of the generated cover. */
+  image?: string;
   sample?: boolean;
 };
 
 export const events: EventItem[] = [
   {
     slug: "thesaththa-gnana-ashirwada-maha-pujawa",
+    programme: "puja",
     date: "2027-01-31T18:00:00+05:30",
     seed: 0,
     title: {
@@ -687,8 +828,10 @@ export const events: EventItem[] = [
   },
   {
     slug: "community-dhamma-evening",
+    programme: "district",
     date: "2026-12-12T17:00:00+05:30",
     seed: 2,
+    image: "/Community Dhamma Evening.jpg",
     sample: true,
     title: { si: "ප්‍රජා දහම් සවස", en: "Community Dhamma Evening" },
     venue: { si: "ස්ථානය පසුව දැනුම් දෙනු ලැබේ", en: "Venue to be announced" },
@@ -703,8 +846,10 @@ export const events: EventItem[] = [
   },
   {
     slug: "dahampasal-teachers-workshop",
+    programme: "district",
     date: "2027-02-20T09:00:00+05:30",
     seed: 3,
+    image: "/dahampasal teachers workshop.jpg",
     sample: true,
     title: { si: "දහම් පාසල් ගුරු වැඩමුළුව", en: "Dahampasal Teachers' Workshop" },
     venue: { si: "ස්ථානය පසුව දැනුම් දෙනු ලැබේ", en: "Venue to be announced" },
@@ -719,8 +864,25 @@ export const events: EventItem[] = [
   },
 ];
 
+/** The online event at /events/worldwide. Its Zoom link is `siteConfig.worldwideZoomUrl`. */
+export const worldwideEvent = {
+  date: "2026-12-18T19:00:00+05:30", // TODO: confirm the start time (date is 18 December)
+  durationMinutes: 90, // TODO: confirm
+  // Cities shown in the "time where you are" table. Times are worked out from `date`.
+  zones: [
+    { tz: "Asia/Colombo", city: { si: "කොළඹ", en: "Colombo" } },
+    { tz: "Europe/London", city: { si: "ලන්ඩන්", en: "London" } },
+    { tz: "Europe/Rome", city: { si: "රෝමය / පැරිස්", en: "Rome / Paris" } },
+    { tz: "Asia/Dubai", city: { si: "ඩුබායි", en: "Dubai" } },
+    { tz: "Asia/Qatar", city: { si: "දෝහා", en: "Doha" } },
+    { tz: "Asia/Seoul", city: { si: "සෝල් / ටෝකියෝ", en: "Seoul / Tokyo" } },
+    { tz: "Australia/Melbourne", city: { si: "මෙල්බර්න් / සිඩ්නි", en: "Melbourne / Sydney" } },
+    { tz: "America/Toronto", city: { si: "ටොරොන්ටෝ / නිව් යෝර්ක්", en: "Toronto / New York" } },
+  ] as { tz: string; city: L }[],
+};
+
 /* ------------------------------------------------------------------ */
-/* Blog                                                                */
+/* Blog                                                              */
 /* ------------------------------------------------------------------ */
 
 export type PostCategory = "dhamma" | "education" | "community" | "technology";

@@ -16,6 +16,8 @@ export const siteConfig = {
   },
   appUrl: "https://example.com/dsms", // TODO: link to the DSMS app / sign-in
   donateUrl: process.env.NEXT_PUBLIC_DONATE_URL ?? "",
+  // Zoom link for /events/worldwide. When empty, the page offers a WhatsApp request instead.
+  worldwideZoomUrl: process.env.NEXT_PUBLIC_WORLDWIDE_ZOOM_URL ?? "",
   bank: {
     accountName: "Colombo Young Men's Buddhist Association", // TODO
     bank: "Your Bank", // TODO

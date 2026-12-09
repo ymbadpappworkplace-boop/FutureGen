@@ -40,6 +40,18 @@ export function formatDate(iso: string, lang: Lang, opts?: Intl.DateTimeFormatOp
   return new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Colombo", ...o }).format(new Date(iso));
 }
 
+/** Re-express an instant in another IANA time zone as a "+05:30" ISO string, so formatDate /
+ *  formatTime (which always show Colombo time) display the wall-clock time of `timeZone`. */
+export function inZone(iso: string, timeZone: string) {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", { timeZone, year: "numeric", month: "numeric", day: "numeric", hour: "numeric", minute: "numeric", hourCycle: "h23" })
+      .formatToParts(new Date(iso))
+      .map((p) => [p.type, p.value]),
+  );
+  const wall = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute);
+  return new Date(wall - 5.5 * 3_600_000).toISOString();
+}
+
 export function formatTime(iso: string, lang: Lang) {
   if (lang === "si") {
     const p = colomboParts(iso);

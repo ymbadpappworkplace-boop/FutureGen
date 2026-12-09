@@ -3,7 +3,7 @@ import { siteConfig } from "@/lib/site";
 import { events, posts } from "@/lib/content";
 import { locales } from "@/lib/i18n";
 
-const staticPaths = ["", "/events", "/blog", "/academy", "/software", "/community", "/about", "/donate", "/contact", "/join"];
+const staticPaths = ["", "/events", "/events/worldwide", "/blog", "/academy", "/software", "/community", "/about", "/donate", "/contact", "/join"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
