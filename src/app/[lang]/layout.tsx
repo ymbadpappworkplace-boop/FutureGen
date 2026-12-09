@@ -10,6 +10,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { CommandPalette } from "@/components/CommandPalette";
 import { Sidebar } from "@/components/Sidebar";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 
 /*
   Typography: the stack in globals.css (--ff) uses the real San Francisco on Apple devices
@@ -116,6 +117,8 @@ export default async function RootLayout({
           <main id="main">{children}</main>
           <Footer lang={lang} />
         </div>
+
+        <WhatsAppButton lang={lang} />
 
         <CommandPalette lang={lang} />
       </body>

@@ -53,6 +53,8 @@ export const ui = {
       en: "The page you're looking for has moved or doesn't exist.",
     },
     goHome: { si: "මුල් පිටුවට", en: "Back to home" },
+    whatsapp: { si: "WhatsApp හරහා කතා කරන්න", en: "Chat with us on WhatsApp" },
+    whatsappShort: { si: "අප හා කතා කරන්න", en: "Chat with us" },
   },
   home: {
     blogPreviewTitle: { si: "FutureGen බ්ලොග්", en: "FutureGen Blog" },

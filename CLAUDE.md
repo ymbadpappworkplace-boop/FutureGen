@@ -1,0 +1,67 @@
+# CLAUDE.md: YMBA FutureGen
+
+> **For Claude:** this file is the full project map. Use it instead of exploring the repository. Open only the specific files a task touches, and use Grep with a line range for the large `src/lib/content.ts` (about 975 lines). **When you add or move a page, component, content export, env var or convention, update this file in the same change.**
+
+This is a bilingual (Sinhala `si` / English `en`) Next.js website for the Colombo Young Men's Buddhist Association. It is static content with one API route, and it has no database or CMS.
+
+## Stack and commands
+- Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 3. Dependencies are kept minimal, so don't add libraries without a clear need.
+- `npm run dev`, `npm run build`, `npm start`, `npm run typecheck` (`tsc --noEmit`). **There are no tests and no linter, so run `npm run typecheck` after every change.**
+- Node >= 20. The dev build outputs to `.next-dev` and the production build to `.next` (set in `next.config.ts`), so they don't clash.
+- Path alias: `@/` maps to `src/`.
+- Env vars (see `.env.example`): `NEXT_PUBLIC_SITE_URL` (sitemap, canonical URLs, OG) and `NEXT_PUBLIC_DONATE_URL` (when empty, the Donate page shows bank details instead).
+- `next.config.ts`: security headers. Remote images are allowed only from `d2oi1rqwb0pj00.cloudfront.net`.
+
+## Routing
+- `src/middleware.ts` redirects every path without a locale to `/si/...` or `/en/...`, using the `lang` cookie (default `si`). It skips `_next`, `api` and paths that contain a dot.
+- `src/app/[lang]/layout.tsx` is the root layout. It sets `<html lang>`, the Inter and Noto Sans Sinhala fonts, the metadata from `ui.site`, an inline theme script (reads `localStorage.theme` and toggles the `.dark` class) and the skip link. It renders `Navbar` and `Sidebar` (a desktop rail, with content offset by `lg:pl-[4.75rem]`), `<main id="main">`, `Footer`, `WhatsAppButton` (on every page) and `CommandPalette`. `generateStaticParams` returns both locales.
+- `src/app/robots.ts` and `src/app/sitemap.ts`. **The sitemap has a hardcoded `staticPaths` list, so add new pages to it.** `favicon.ico` and `icon.svg` are in `src/app/`.
+
+| Route `/[lang]/...` | Components used | Data |
+|---|---|---|
+| `/` (home) | LampHero, Countdown, PillarsSection, DeviceMockup, Leaders, BlogExplorer, Cover, Lit, Reveal, Logo, **DevelopmentNotice** (popup) | `ui.home`, events, posts |
+| `/events`, `/events/[slug]` | PinkamaProgramme, Countdown, Icon | `events`, `getEvent`, `ui.events` |
+| `/blog`, `/blog/[slug]` | BlogExplorer / Cover, Lit | `posts`, `getPost`, `ui.blog` |
+| `/academy` | PageHeader, CourseExplorer, ProductCard | `courses`, `products`, `ui.academy`, `ui.products` |
+| `/software` | DeviceMockup | `ui.software`, `siteConfig.appUrl` (DSMS app) |
+| `/community` | PageHeader, MemberDirectory | `members.ts`, `ui.community` |
+| `/about` ("who we are" story page) | LampHero, Leaders, Lit, Reveal, Logo | `ui.about`, `leaders` |
+| `/donate` | PageHeader, DonateWidget | `ui.donate`, `siteConfig.bank` / `donateUrl` |
+| `/contact`, `/join` | PageHeader, ContactForm (`type="contact"` / `"membership"`) | `ui.contact` |
+| `[...rest]` | calls `notFound()` and shows `[lang]/not-found.tsx` | |
+
+The page pattern is `export default async function Page({ params }: { params: Promise<{ lang: string }> })`, followed by `const lang = await getLang(params)`. Dynamic pages also export `generateStaticParams` and `generateMetadata`.
+
+**API:** `POST /api/contact` (`src/app/api/contact/route.ts`) takes `{type, name, email, phone, interest, message, website}`. `website` is a honeypot: when it's filled, the route returns a silent ok. The route validates the input (name at least 2 characters, a valid email, and a message of at least 5 characters for the contact type) and returns 422 when that fails. **Submissions are only `console.log`ged for now. Email or storage delivery is still a TODO.**
+
+## Data: `src/lib/`
+- **`i18n.ts`**: `Lang = "si" | "en"`, `L = Record<Lang,string>`, `locales`, `isLang`, `href(lang, path)` (returns `/si/events`), `getLang(params)` (404 on an unknown locale), `formatDate(iso, lang, opts?)` and `formatTime(iso, lang)`. Both format functions use Asia/Colombo time (UTC+5:30), and the Sinhala month and day names are hardcoded arrays.
+- **`content.ts`**: **all site copy.**
+  - `ui` holds the per-page text. Its top-level keys and their approximate line numbers are: `site` 9, `nav` 24, `common` 46, `home` 57, `events` 150, `blog` 176, `academy` 196, `products` 247, `software` 265, `community` 330, `about` 370, `donate` 541, `contact` 589 and `footer` 629. Each leaf is `{ si, en }`.
+  - `events: EventItem[]` (about line 652): `{slug, date (ISO with +05:30), title, venue, summary, story: {si: string[], en: string[]}, quote?, seed, sample?}`.
+  - `posts: Post[]` (about line 740): `{slug, category: "dhamma"|"education"|"community"|"technology", date, read (minutes), seed, title, excerpt, author, body: {si[], en[]}}`.
+  - `courses: Course[]` (about line 857): `{id, title, subtitle, level: beginner|intermediate|advanced, kind: "pdf"|"course", seed}`.
+  - `products: Product[]` (about line 914): `{id, title, description, items, sections?, cover (image URL), url}`.
+  - `leaders` (about line 966): `{name, role, image}`. It also has the helpers `getEvent(slug)` and `getPost(slug)`.
+  - `sample: true` marks demo content. `seed` picks a generated cover pattern in `Cover`.
+- **`members.ts`**: `memberCategories` (advisors, priests, board, mentors, ambassadors, coordinators), `members: Member[]` (`{id, name: L, role: L, category | null, image?}`, where the advisors come from `leaders`) and `memberCopy`.
+- **`site.ts`**: `siteConfig` (name, url, email, phone, address, social, appUrl, donateUrl, bank). Many values are still `// TODO` placeholders. It also holds `navItems` (`{key: NavKey, path, icon}`), which **drives the Navbar, Sidebar and CommandPalette, so add new nav pages here** and add their label to `ui.nav`.
+
+## Components: `src/components/` (named exports, one per file)
+Client (`"use client"`): BlogExplorer (`{lang, posts, limit?}`, category filter), CommandPalette (`{lang}`, search overlay), ContactForm (`{lang, type}`), Countdown (`{target, labels, doneText, tone?: light|dark|gold}`), CourseExplorer (`{lang}`), DevelopmentNotice (the "still in development" popup), DonateWidget (`{lang}`), LampHero (`{children, className?}`, animated hero), LangSwitch (`{lang}`, sets the `lang` cookie), Lit (`{href?, className?, children}`, cursor-glow card), MemberDirectory (`{lang}`, category tabs), Navbar (`{lang}`), Reveal (`{children, delay?, className?}`, scroll-in animation), Sidebar (`{lang}`), ThemeToggle (`{label}`).
+
+Server: Cover (`Cover {seed, className?, children?}` and `Book {seed, title, badge?}`), DeviceMockup (`{lang}`), Footer, Icon (`<Icon name=... />`, where `IconName` is one of menu, x, sun, moon, calendar, book, users, user, cap, home, mail, phone, whatsapp, pin, heart, clock, search, smartphone, sparkles, check, chart, bell, facebook, youtube, globe), Leaders (`{lang}`), Logo (`Wheel`, `Wordmark`), PageHeader (`{title, intro?, children?}`), PillarsSection (`{lang}`), PinkamaProgramme (`{lang}`), ProductCard (`{product, lang}`), WhatsAppButton (`{lang}`). WhatsAppButton is the floating `wa.me/<siteConfig.phone>` button: bottom-right, above the mobile tab bar, with a label that slides out on desktop hover. Its text is in `ui.common.whatsapp` and `ui.common.whatsappShort`.
+
+## Styling
+- Theme colours are CSS variables in `src/app/globals.css` (`:root` for light, `.dark` for dark), mapped in `tailwind.config.ts`. Use the Tailwind classes `bg`, `bg2`, `fg`, `muted`, `card`, `solid`, `line`, `lamp` and `lamp2` (gold), `vihara` (maroon) and `gen` (blue). Opacity modifiers such as `bg-lamp/20` work. Dark mode works through the `dark` class.
+- Component classes defined in globals.css: `.wrap` (centred container, max 74rem), `.section` (vertical padding), `.display`, `.title`, `.text-gradient`, `.glass`, `.surface`, `.btn` with `.btn-lamp`, `.btn-ink` or `.btn-ghost`, `.icon-btn`, `.chip`, `.field` (form input), `.lit`, `.skip`, plus animation helpers (`.hero-card`, `.wheel-in`, `.spin-slow`, `.marquee-track`, `.snap-row`, `.academy-book*`, `.lamp-hero`). Extra radii: `rounded-4xl` and `rounded-5xl`.
+- Fonts come from `--ff`: Noto Sans Sinhala first, then the Apple system font, then Inter.
+- Images live in `public/` (webp, avif and png; some file names contain spaces). Blog image credits are in `public/blog/SOURCES.md`.
+
+## Rules
+- **Never hardcode user-facing text in a component or page.** Add it to `content.ts` with both `si` and `en`, then render it with `x[lang]`.
+- Build internal links with `href(lang, "/path")`, never with a bare `/path`.
+- Format dates with `formatDate` / `formatTime`, never with `toLocaleDateString`.
+- Keep components server-side by default. Add `"use client"` only when a component needs state, effects or browser APIs.
+- **Files contain UTF-8 Sinhala text. Edit them with the Edit or Write tools. Don't use PowerShell `Set-Content`, `Out-File` or `>`, because they corrupt the encoding.** (The terminal may show Sinhala as mojibake, but the file itself is fine.)
+- Commit style: `type: short description` (feature, fix, update, create).
