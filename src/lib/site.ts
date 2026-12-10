@@ -7,9 +7,14 @@ import type { IconName } from "@/components/Icon";
 export const siteConfig = {
   name: "YMBA FutureGen",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  email: "info@example.com", // TODO
-  phone: "+94 11 000 0000", // TODO
+  email: "futurgen@colomboymba.com",
+  phone: "+94 11 000 0000", // TODO: official phone / WhatsApp number (the floating WhatsApp button uses it)
   address: { si: "කොළඹ, ශ්‍රී ලංකාව", en: "Colombo, Sri Lanka" } as L, // TODO
+  // From the official overview document. Used by the AI assistant and its "talk to a person" link.
+  postalAddress: "70, D.S. Senanayake Mawatha, Borella, Colombo 08, Sri Lanka",
+  whatsappCommunity: "https://chat.whatsapp.com/GphvTmoIluBKwnn84xhO7P",
+  academyUrl: "https://nas.com/ymbafuturegen-academy",
+  parentUrl: "https://www.colomboymba.org/",
   social: {
     facebook: "https://www.facebook.com/", // TODO
     youtube: "https://www.youtube.com/", // TODO

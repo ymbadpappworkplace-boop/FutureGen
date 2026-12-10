@@ -11,6 +11,7 @@ import { Footer } from "@/components/Footer";
 import { CommandPalette } from "@/components/CommandPalette";
 import { Sidebar } from "@/components/Sidebar";
 import { WhatsAppButton } from "@/components/WhatsAppButton";
+import { ChatWidget } from "@/components/ChatWidget";
 
 /*
   Typography: the stack in globals.css (--ff) uses the real San Francisco on Apple devices
@@ -119,6 +120,8 @@ export default async function RootLayout({
         </div>
 
         <WhatsAppButton lang={lang} />
+
+        <ChatWidget lang={lang} />
 
         <CommandPalette lang={lang} />
       </body>

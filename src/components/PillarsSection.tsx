@@ -21,10 +21,13 @@ export function PillarsSection({ lang }: { lang: Lang }) {
   return (
     <section className="section" aria-labelledby="pillars-title">
       <div className="wrap">
-        <div className="mb-9 flex items-end justify-between gap-6">
+        <div className="mb-10 flex items-end justify-between gap-6">
           <div>
-            <span aria-hidden="true" className="mb-5 block h-1 w-14 rounded-full bg-lamp" />
-            <h2 id="pillars-title" className="display max-w-2xl text-4xl sm:text-5xl">{t.pillarsTitle[lang]}</h2>
+            <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-lamp">
+              <span aria-hidden="true" className="h-px w-8 bg-lamp/60" />
+              01 · {t.kickers.pillars[lang]}
+            </p>
+            <h2 id="pillars-title" className="title mt-4 max-w-2xl text-3xl sm:text-4xl lg:text-5xl">{t.pillarsTitle[lang]}</h2>
           </div>
           <span aria-hidden="true" className="hidden text-sm font-medium tracking-[0.25em] text-muted sm:block">YMBA · FUTUREGEN</span>
         </div>

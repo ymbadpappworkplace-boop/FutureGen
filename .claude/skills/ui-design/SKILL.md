@@ -13,7 +13,7 @@ Follow CLAUDE.md first (bilingual copy in `content.ts`, `href()`, server compone
    - a faint spinning `Wheel` (`spin-slow text-lamp opacity-[0.06]`, positioned off the edge),
    - a two-column grid `lg:grid-cols-[1.1fr_1fr]`: left = optional `.chip` eyebrow, `h1.display` with `.text-gradient`, intro `text-lg text-muted sm:text-xl`, buttons (`btn btn-lamp` + `btn btn-ghost`), then a row of stat tiles; right = a visual (photo mosaic, book fan, portrait collage) wrapped in `<Reveal className="hidden sm:block">`.
    - Stat tiles: `surface relative overflow-hidden rounded-2xl px-4 py-3` with a `h-0.5` gold top bar, `text-2xl font-bold tabular-nums` number, `text-sm text-muted` label. Derive numbers from data, never hardcode them.
-2. **Numbered sections**: kicker `text-sm font-semibold uppercase tracking-[0.18em] text-lamp` reading `01 · Label`, then `h2.title text-3xl sm:text-4xl`, optional `max-w-md text-muted` text aligned right on `lg`.
+2. **Numbered sections**: use `<SectionHead n="01" kicker=… title=… text? action? center? />` from `@/components/SectionHead` (pass `tone="light"` on maroon). It renders: kicker `text-sm font-semibold uppercase tracking-[0.18em] text-lamp` reading `01 · Label`, then `h2.title text-3xl sm:text-4xl`, optional `max-w-md text-muted` text aligned right on `lg`.
 3. **Alternate bands**: tint every other section with `border-y border-line bg-bg2`.
 4. **Closing band**: maroon `grain relative overflow-hidden rounded-5xl bg-vihara p-8 text-white sm:p-12` with a `Wheel text-lamp2 opacity-10` watermark; buttons on maroon use `border border-white/25 bg-white/10 text-white backdrop-blur hover:bg-white/20`, or `btn-lamp` for the main action.
 

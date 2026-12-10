@@ -13,11 +13,11 @@ import { Wheel } from "@/components/Logo";
 import { LampHero } from "@/components/LampHero";
 import { Countdown } from "@/components/Countdown";
 import { Reveal } from "@/components/Reveal";
-import { Lit } from "@/components/Lit";
 import { Book } from "@/components/Cover";
 import { DeviceMockup } from "@/components/DeviceMockup";
 import { Leaders } from "@/components/Leaders";
 import { BlogExplorer } from "@/components/BlogExplorer";
+import { SectionHead } from "@/components/SectionHead";
 
 export const revalidate = 3600; // refresh hourly so "next / recent" labels stay correct
 
@@ -115,107 +115,101 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
         </div>
       </LampHero>
 
-      {/* ───────── Word strip ───────── */}
-      <div className="marquee flex h-20 items-center overflow-hidden border-y border-line" aria-hidden="true">
-        <div className="marquee-track">
-          {[0, 1].map((k) => (
-            <ul key={k} className="flex min-w-[100vw] shrink-0 items-center justify-around gap-10 pr-10">
-              {[dahampaslaLogo, ymbaLogo, dahampaslaLogo, ymbaLogo, dahampaslaLogo, ymbaLogo].map((logo, i) => (
-                <li key={i} className="flex shrink-0 items-center justify-center">
-                  <Image
-                    src={logo}
-                    alt=""
-                    sizes="(min-width: 640px) 224px, 192px"
-                    className="h-20 w-48 object-contain sm:w-56"
-                  />
-                </li>
+      {/* ───────── Partner strip ───────── */}
+      <div className="border-y border-line bg-bg2">
+        <div className="wrap flex flex-col items-center gap-2 py-5 sm:flex-row sm:gap-8">
+          <p className="shrink-0 text-xs font-semibold uppercase tracking-[0.2em] text-muted">{t.partners[lang]}</p>
+          <div className="marquee relative w-full overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]" aria-hidden="true">
+            <div className="marquee-track">
+              {[0, 1].map((k) => (
+                <ul key={k} className="flex shrink-0 items-center gap-14 pr-14">
+                  {[dahampaslaLogo, ymbaLogo, dahampaslaLogo, ymbaLogo, dahampaslaLogo, ymbaLogo].map((logo, i) => (
+                    <li key={i} className="flex shrink-0 items-center justify-center">
+                      <Image src={logo} alt="" sizes="176px" className="h-14 w-44 object-contain opacity-80 transition-opacity hover:opacity-100" />
+                    </li>
+                  ))}
+                </ul>
               ))}
-            </ul>
-          ))}
+            </div>
+          </div>
         </div>
       </div>
 
-      {/* ───────── Blog preview ───────── */}
-      <section className="section" aria-labelledby="home-blog-title">
-        <div className="wrap">
-          <div className="relative overflow-hidden rounded-5xl border border-line bg-gradient-to-br from-lamp/10 via-card to-card p-5 sm:p-8 lg:p-10">
-            <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-lamp/10 blur-3xl" />
-            <div className="relative mb-8 flex flex-wrap items-end justify-between gap-6">
-              <div className="max-w-2xl">
-                <span aria-hidden="true" className="mb-5 grid h-11 w-11 place-items-center rounded-2xl bg-vihara text-lamp2"><Icon name="book" size={22} /></span>
-                <h2 id="home-blog-title" className="display text-3xl sm:text-4xl lg:text-5xl">{t.blogPreviewTitle[lang]}</h2>
-                <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{t.blogPreviewIntro[lang]}</p>
-              </div>
-              <Link href={href(lang, "/blog")} className="btn btn-ghost shrink-0">
-                {t.allPosts[lang]} <Icon name="arrowUpRight" size={18} />
-              </Link>
-            </div>
-            <div className="relative">
-              <BlogExplorer lang={lang} posts={blogCards} limit={3} />
-            </div>
-          </div>
-        </div>
-      </section>
-
+      {/* ───────── 01 · Pillars ───────── */}
       <PillarsSection lang={lang} />
 
-      {/* ───────── Statement ───────── */}
-      <section className="pb-6">
+      {/* ───────── 02 · Blog ───────── */}
+      <section className="section border-y border-line bg-bg2" aria-labelledby="home-blog-title">
         <div className="wrap">
-          <div className="relative isolate overflow-hidden rounded-[2rem] border border-[#d8a650]/25 bg-gradient-to-br from-[#68151e] via-[#420b13] to-[#21070c] px-7 py-10 text-white shadow-[0_24px_65px_-32px_rgba(67,10,19,0.65)] sm:rounded-5xl sm:px-12 sm:py-14 lg:px-14">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-[#ffe1a0]/70 to-transparent" />
-            <div aria-hidden="true" className="pointer-events-none absolute -right-20 -top-20 h-96 w-96 rounded-full bg-[#edac42]/10 blur-3xl" />
-            <div className="relative grid items-center gap-10 lg:grid-cols-[1fr_15rem] lg:gap-14">
-              <div>
-                <p className="flex items-center gap-3 text-sm font-semibold tracking-wide text-[#f5d28e]">
-                  <span aria-hidden="true" className="h-px w-8 shrink-0 bg-[#f5d28e]/60" />
-                  {t.quoteLead[lang]}
-                </p>
-                <blockquote className="mt-6 max-w-3xl text-3xl font-semibold !leading-[1.2] tracking-tight text-[#fffaf0] sm:text-4xl lg:text-[2.65rem]">{t.quote[lang]}</blockquote>
-                <div className="mt-8 flex flex-wrap items-center justify-between gap-6 border-t border-white/10 pt-6">
-                  <Link href={href(lang, `/events/${featured.slug}`)} className="group inline-flex min-h-12 items-center gap-5 rounded-full border border-[#ffe3a1]/60 bg-gradient-to-b from-[#ffe3a1] to-[#eeb74f] px-6 py-3 text-sm font-semibold text-[#381018] shadow-[0_6px_20px_-8px_rgba(238,183,79,0.5)] transition-shadow hover:shadow-[0_8px_26px_-6px_rgba(238,183,79,0.6)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffe3a1]">
-                    {t.quoteCta[lang]}
-                    <Icon name="arrowRight" size={18} className="transition-transform motion-safe:group-hover:translate-x-1" />
-                  </Link>
-                  <span className="text-xs font-medium tracking-[0.2em] text-[#f5d28e]/60">YMBA FUTUREGEN</span>
-                </div>
-              </div>
-              <div aria-hidden="true" className="pointer-events-none relative hidden aspect-square items-center justify-center rounded-full border border-[#e8ba60]/15 p-7 lg:flex">
-                <div className="absolute inset-3 rounded-full border border-[#e8ba60]/10" />
-                <div className="absolute inset-8 rounded-full bg-[#e8ba60]/5 blur-xl" />
-                <Wheel className="relative h-full w-full text-[#e8ba60]/60 drop-shadow-[0_0_18px_rgba(232,186,96,0.15)]" />
-              </div>
-            </div>
+          <SectionHead
+            n="02"
+            kicker={t.kickers.blog[lang]}
+            id="home-blog-title"
+            title={t.blogPreviewTitle[lang]}
+            text={t.blogPreviewIntro[lang]}
+            action={<Link href={href(lang, "/blog")} className="btn btn-ghost shrink-0 self-start lg:self-end">{t.allPosts[lang]} <Icon name="arrowUpRight" size={18} /></Link>}
+          />
+          <div className="mt-10">
+            <BlogExplorer lang={lang} posts={blogCards} limit={3} />
           </div>
         </div>
       </section>
 
-      {/* ───────── Academy shelf ───────── */}
-      <section className="section">
+      {/* ───────── Statement ───────── */}
+      <section className="relative overflow-hidden py-24 sm:py-32">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(45% 60% at 50% 50%, var(--glow), transparent 75%)" }} />
+        <Wheel className="spin-slow pointer-events-none absolute left-1/2 top-1/2 h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 text-lamp opacity-[0.05]" />
+        <Reveal className="wrap relative mx-auto max-w-4xl text-center">
+          <p className="inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-lamp">
+            <span aria-hidden="true" className="h-px w-8 bg-lamp/60" />
+            {t.quoteLead[lang]}
+            <span aria-hidden="true" className="h-px w-8 bg-lamp/60" />
+          </p>
+          <blockquote className="display mt-8 text-3xl !leading-[1.2] sm:text-5xl lg:text-6xl">
+            <span aria-hidden="true" className="text-lamp">&ldquo;</span>
+            <span className="text-gradient">{t.quote[lang]}</span>
+            <span aria-hidden="true" className="text-lamp">&rdquo;</span>
+          </blockquote>
+          <Link href={href(lang, `/events/${featured.slug}`)} className="group mt-10 inline-flex items-center gap-2 font-semibold text-lamp">
+            {t.quoteCta[lang]}
+            <Icon name="arrowRight" size={18} className="transition-transform motion-safe:group-hover:translate-x-1" />
+          </Link>
+        </Reveal>
+      </section>
+
+      {/* ───────── 03 · Academy shelf ───────── */}
+      <section className="section border-y border-line bg-bg2">
         <div className="wrap">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div className="max-w-2xl">
-              <h2 className="display text-4xl sm:text-5xl">{ui.academy.title[lang]}</h2>
-              <p className="mt-4 text-lg text-muted">{t.academyText[lang]}</p>
-            </div>
-            <Link href={href(lang, "/academy")} className="btn btn-ghost">{t.academyCta[lang]}</Link>
-          </div>
+          <SectionHead
+            n="03"
+            kicker={t.kickers.academy[lang]}
+            title={ui.academy.title[lang]}
+            text={t.academyText[lang]}
+            action={<Link href={href(lang, "/academy")} className="btn btn-ghost shrink-0 self-start lg:self-end">{t.academyCta[lang]} <Icon name="arrowRight" size={18} /></Link>}
+          />
         </div>
-        <div className="snap-row wrap mt-10 flex gap-5 overflow-x-auto pb-6 pl-1 pt-2">
+        <div className="snap-row wrap mt-12 flex gap-6 overflow-x-auto pb-6 pl-1 pt-2 [mask-image:linear-gradient(to_right,black_85%,transparent)]">
           {courses.map((c) => (
-            <Link key={c.id} href={href(lang, "/academy")} className="w-40 shrink-0 transition-transform duration-300 hover:-translate-y-1.5 sm:w-48">
+            <Link key={c.id} href={href(lang, "/academy")} className="w-40 shrink-0 transition-transform duration-300 hover:-translate-y-2 sm:w-48">
               <Book seed={c.seed} title={c.title[lang]} badge={c.kind === "pdf" ? "PDF" : undefined} />
             </Link>
           ))}
         </div>
       </section>
 
-      {/* ───────── Software ───────── */}
+      {/* ───────── 04 · Software ───────── */}
       <section className="section">
         <div className="wrap grid items-center gap-14 lg:grid-cols-2">
           <div>
-            <h2 className="display text-4xl sm:text-5xl">{t.softwareTitle[lang]}</h2>
-            <p className="mt-5 max-w-lg text-lg text-muted">{t.softwareText[lang]}</p>
+            <SectionHead n="04" kicker={t.kickers.software[lang]} title={t.softwareTitle[lang]} text={t.softwareText[lang]} />
+            <ul className="mt-8 grid gap-3 sm:grid-cols-2">
+              {ui.software.features.slice(0, 4).map((f) => (
+                <li key={f.title.en} className="flex items-center gap-3 rounded-2xl border border-line bg-card px-4 py-3">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-lamp/15 text-lamp"><Icon name={f.icon} size={18} /></span>
+                  <span className="text-sm font-semibold">{f.title[lang]}</span>
+                </li>
+              ))}
+            </ul>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={siteConfig.appUrl} className="btn btn-ink" target="_blank" rel="noopener noreferrer">
                 <Icon name="smartphone" size={18} />
@@ -224,76 +218,65 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
               <Link href={href(lang, "/software")} className="btn btn-ghost">{t.seeFeatures[lang]}</Link>
             </div>
           </div>
-          <DeviceMockup lang={lang} />
+          <Reveal>
+            <DeviceMockup lang={lang} />
+          </Reveal>
         </div>
       </section>
 
-      {/* ───────── Leadership ───────── */}
-      <section className="section">
+      {/* ───────── 05 · Leadership ───────── */}
+      <section className="section border-y border-line bg-bg2">
         <div className="wrap">
-          <div className="mx-auto max-w-2xl text-center">
-            <span aria-hidden="true" className="mx-auto mb-5 block h-1 w-12 rounded-full bg-lamp" />
-            <h2 className="display text-4xl sm:text-5xl">{t.leadersTitle[lang]}</h2>
-            <p className="mx-auto mt-4 max-w-xl text-lg text-muted">{t.leadersText[lang]}</p>
-          </div>
-          <div className="mt-12 rounded-[2.5rem] border border-line bg-gradient-to-b from-card to-transparent px-5 py-10 sm:px-10 sm:py-12">
+          <SectionHead n="05" kicker={t.kickers.leaders[lang]} title={t.leadersTitle[lang]} text={t.leadersText[lang]} center />
+          <div className="mt-14">
             <Leaders lang={lang} />
           </div>
         </div>
       </section>
 
       {/* ───────── Join ───────── */}
-      <section className="pb-10 pt-4">
+      <section className="section">
         <div className="wrap">
           <Reveal>
-            <div className="relative isolate overflow-hidden rounded-[2rem] border border-[#e9b84d]/40 bg-gradient-to-br from-[#6e1219] via-[#4a0b10] to-[#1f0507] px-7 py-12 text-[#fff1d6] shadow-[0_40px_90px_-40px_rgba(92,15,20,0.8)] sm:rounded-5xl sm:px-14 sm:py-16">
-              {/* ambience */}
-              <div aria-hidden="true" className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-[#ffd978] to-transparent" />
-              <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[#f3a51d]/25 blur-3xl" />
-              <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 right-1/4 h-72 w-72 rounded-full bg-[#c9650a]/20 blur-3xl" />
-              <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-[0.18] [background-image:radial-gradient(#ffd978_1px,transparent_1px)] [background-size:24px_24px] [mask-image:radial-gradient(ellipse_at_70%_50%,black,transparent_70%)]" />
+            <div className="grain relative isolate overflow-hidden rounded-5xl bg-vihara px-7 py-12 text-white sm:px-14 sm:py-16">
+              <div aria-hidden="true" className="pointer-events-none absolute inset-x-12 top-0 h-px bg-gradient-to-r from-transparent via-lamp2 to-transparent" />
+              <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-lamp/25 blur-3xl" />
+              <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 right-1/4 h-72 w-72 rounded-full bg-lamp/15 blur-3xl" />
 
               <div className="relative grid items-center gap-12 lg:grid-cols-[1.2fr_1fr]">
                 <div>
-                  <span aria-hidden="true" className="mb-7 grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-[#ffd978] to-[#f3a51d] text-[#4a0b10] shadow-[0_10px_30px_-8px_rgba(243,165,29,0.7)] ring-4 ring-white/10">
+                  <span aria-hidden="true" className="mb-7 grid h-14 w-14 place-items-center rounded-3xl bg-gradient-to-br from-lamp2 to-lamp text-[#1b0f02] shadow-lg ring-4 ring-white/10">
                     <Icon name="users" size={26} />
                   </span>
-                  <h2 className="display text-4xl leading-tight sm:text-5xl lg:text-6xl">
-                    <span className="bg-gradient-to-r from-[#fff1d6] via-[#ffd978] to-[#f3a51d] bg-clip-text text-transparent">{t.ctaTitle[lang]}</span>
-                  </h2>
-                  <p className="mt-5 max-w-lg text-lg leading-relaxed text-[#fff1d6]/75">{t.ctaText[lang]}</p>
-                  <Link
-                    href={href(lang, "/join")}
-                    className="group relative mt-9 inline-flex min-h-14 items-center gap-6 overflow-hidden rounded-full bg-gradient-to-r from-[#ffd978] to-[#f3a51d] py-2 pl-8 pr-2 text-lg font-bold text-[#3a0a0e] shadow-[0_14px_40px_-12px_rgba(243,165,29,0.75)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_50px_-12px_rgba(243,165,29,0.9)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ffd978]"
-                  >
-                    <span aria-hidden="true" className="absolute inset-y-0 -left-1/2 w-1/3 -skew-x-12 bg-white/40 blur-md transition-all duration-700 group-hover:left-[120%]" />
-                    <span className="relative">{t.ctaButton[lang]}</span>
-                    <span className="relative grid h-11 w-11 place-items-center rounded-full bg-[#3a0a0e] text-[#ffd978] transition-transform duration-300 motion-safe:group-hover:translate-x-1">
-                      <Icon name="arrowRight" size={20} />
-                    </span>
-                  </Link>
+                  <h2 className="display text-4xl leading-tight sm:text-5xl lg:text-6xl">{t.ctaTitle[lang]}</h2>
+                  <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/75">{t.ctaText[lang]}</p>
+                  <div className="mt-9 flex flex-wrap gap-3">
+                    <Link href={href(lang, "/join")} className="btn btn-lamp group">
+                      {t.ctaButton[lang]}
+                      <Icon name="arrowRight" size={18} className="transition-transform motion-safe:group-hover:translate-x-1" />
+                    </Link>
+                    <Link href={href(lang, "/community")} className="btn border border-white/25 bg-white/10 text-white backdrop-blur hover:bg-white/20">
+                      {ui.nav.community[lang]}
+                    </Link>
+                  </div>
                 </div>
 
-                {/* orbiting community around YMBA */}
+                {/* community orbiting the wheel */}
                 <div aria-hidden="true" className="relative mx-auto hidden aspect-square w-full max-w-[20rem] sm:block">
-                  <Wheel className="spin-slow absolute inset-0 h-full w-full text-[#ffd978] opacity-[0.07]" />
-                  <div className="absolute inset-[6%] rounded-full border border-dashed border-[#ffd978]/25" />
-                  <div className="absolute inset-[24%] rounded-full border border-[#ffd978]/20" />
+                  <div className="absolute inset-[6%] rounded-full border border-dashed border-lamp2/25" />
+                  <div className="absolute inset-[24%] rounded-full border border-lamp2/20" />
                   <div className="spin-slow absolute inset-[6%]">
                     {[0, 72, 144, 216, 288].map((deg, i) => (
                       <span
                         key={deg}
-                        className="absolute left-1/2 top-1/2 grid h-11 w-11 place-items-center rounded-full text-white shadow-lg ring-2 ring-[#4a0b10]"
-                        style={{
-                          transform: `rotate(${deg}deg) translateY(-${8.8}rem) rotate(-${deg}deg) translate(-50%, -50%)`,
-                          background: ["#3b78e8", "#35958a", "#d9648d", "#f3a51d", "#8b6cf0"][i],
-                        }}
+                        className="absolute left-1/2 top-1/2 grid h-11 w-11 place-items-center rounded-full border border-white/25 bg-white/10 text-lamp2 shadow-lg backdrop-blur"
+                        style={{ transform: `rotate(${deg}deg) translateY(-8.8rem) rotate(-${deg}deg) translate(-50%, -50%)` }}
                       >
                         <Icon name={i % 2 ? "user" : "heart"} size={18} />
                       </span>
                     ))}
                   </div>
-                  <div className="absolute inset-[34%] grid place-items-center rounded-full bg-gradient-to-br from-[#ffd978] to-[#c9650a] p-4 text-[#3a0a0e] shadow-[0_0_0_10px_rgba(255,217,120,0.12),0_0_60px_rgba(243,165,29,0.55)]">
+                  <div className="absolute inset-[34%] grid place-items-center rounded-full bg-gradient-to-br from-lamp2 to-lamp p-4 text-vihara shadow-[0_0_0_10px_rgba(255,217,120,0.12),0_0_60px_rgba(243,165,29,0.45)]">
                     <Wheel className="spin-slow h-full w-full" />
                   </div>
                 </div>
