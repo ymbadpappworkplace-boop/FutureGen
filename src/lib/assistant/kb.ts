@@ -3,7 +3,8 @@
  * The whole base is small (a few hundred short chunks), so this is instant, free and has no quota,
  * and Sinhala questions match the Sinhala site copy directly.
  */
-import { courses, events, leaders, posts, products, ui, worldwideEvent } from "@/lib/content";
+import { courses, events, posts, products, ui, worldwideEvent } from "@/lib/content";
+import { members } from "@/lib/members";
 import { formatDate, formatTime, type Lang } from "@/lib/i18n";
 import { curatedDocs, type KnowledgeDoc, type ProductKey } from "./knowledge";
 
@@ -23,8 +24,8 @@ function siteDocs(): KnowledgeDoc[] {
         ...a.values.map((v) => `${v.title[lang]}: ${v.text[lang]}`), ...a.audiences.map((v) => `${v.title[lang]}: ${v.text[lang]}`)].join("\n"),
     });
     add({
-      id: "site-leaders", product: "company", title: ui.home.leadersTitle[lang], url: "/about",
-      text: leaders.map((l) => `${l.name[lang]}: ${l.role[lang]}`).join("\n"),
+      id: "site-leaders", product: "company", title: ui.home.leadersTitle[lang], url: "/community",
+      text: members.map((m) => `${m.name[lang]}: ${m.role[lang]}`).join("\n"),
     });
 
     const s = ui.software;

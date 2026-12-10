@@ -16,6 +16,8 @@ export type Member = {
   role: L;
   category: MemberCategory | null;
   image?: string;
+  /** Framing for round or square crops when the photo is wide or loose: CSS object-position, zoom and zoom origin. */
+  focus?: { position?: string; zoom?: number; origin?: string };
   /** Profile popup text: one string per paragraph. */
   bio?: { si: string[]; en: string[] };
   lists?: ProfileList[];
@@ -30,6 +32,7 @@ export const leadership: Member[] = [
     id: "mahendra",
     category: "advisors",
     image: "/mahendra.avif",
+    focus: { position: "50% 0%", zoom: 1.6, origin: "50% 22%" },
     name: { en: "Mr. Mahendra Jayasekera", si: "මහේන්ද්‍ර ජයසේකර මහතා" },
     role: { en: "Hon. President — Colombo YMBA", si: "ගරු සභාපති — කොළඹ YMBA" },
     bio: {
@@ -155,6 +158,7 @@ export const leadership: Member[] = [
     id: "chandana",
     category: "management",
     image: "/chandana Wijesundara.jpg",
+    focus: { position: "47% 0%", zoom: 1.7, origin: "50% 25%" },
     name: { en: "Mr. Chandana Wijesundara", si: "චන්දන විජේසුන්දර මහතා" },
     role: { en: "DGM — Colombo YMBA", si: "නියෝජ්‍ය සාමාන්‍යාධිකාරී — කොළඹ YMBA" },
     bio: {
@@ -189,6 +193,12 @@ export const team: Member[] = [
     },
   },
 ];
+
+/** Inline styles for a member photo: `img` goes on the <Image>, `zoom` on an absolute wrapper around it. */
+export const portrait = (m: Member) => ({
+  img: { objectPosition: m.focus?.position ?? "50% 12%" },
+  zoom: m.focus?.zoom ? { transform: `scale(${m.focus.zoom})`, transformOrigin: m.focus.origin ?? "50% 20%" } : undefined,
+});
 
 // Everyone shown on /community: only these seven people appear on the site.
 export const members: Member[] = [...leadership, ...team];

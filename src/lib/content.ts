@@ -138,6 +138,7 @@ export const ui = {
     blogTitle: { si: "නවතම ලිපි", en: "Latest articles" },
     allPosts: { si: "සියලු ලිපි", en: "All articles" },
     leadersTitle: { si: "නායකත්වය", en: "Leadership" },
+    leadersCta: { si: "සම්පූර්ණ කණ්ඩායම හමුවන්න", en: "Meet the full team" },
     leadersText: {
       si: "FutureGen ව්‍යාපෘතිය මෙහෙයවන කණ්ඩායම.",
       en: "The team steering the FutureGen initiative.",

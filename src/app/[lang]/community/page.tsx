@@ -10,7 +10,7 @@ import { Lit } from "@/components/Lit";
 import { Reveal } from "@/components/Reveal";
 import { ProfileButton } from "@/components/ProfileButton";
 import { SectionHead } from "@/components/SectionHead";
-import { leadership, memberCopy, members, team } from "@/lib/members";
+import { leadership, memberCopy, members, portrait, team } from "@/lib/members";
 
 // Portrait positions for the hero collage (one per leader, largest first).
 const collage = [
@@ -99,7 +99,9 @@ export default async function CommunityPage({ params }: { params: Promise<{ lang
                   <article className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${i === 0 ? "border-lamp/60 shadow-lg shadow-lamp/10" : "border-line hover:border-lamp/40"}`}>
                     <div className="relative aspect-[4/4.6] overflow-hidden bg-gradient-to-br from-lamp/20 via-bg2 to-gen/15">
                       {m.image && (
-                        <Image src={m.image} alt={m.name[lang]} fill sizes="(min-width: 1024px) 14rem, (min-width: 640px) 33vw, 50vw" className="object-cover object-[50%_12%] transition-transform duration-700 motion-safe:group-hover:scale-105" />
+                        <div className="absolute inset-0" style={portrait(m).zoom}>
+                          <Image src={m.image} alt={m.name[lang]} fill sizes="(min-width: 1024px) 14rem, (min-width: 640px) 33vw, 50vw" style={portrait(m).img} className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-105" />
+                        </div>
                       )}
                       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/35 to-transparent" />
                       <span aria-hidden="true" className="absolute left-3 top-3 grid h-7 min-w-7 place-items-center rounded-full bg-black/45 px-2 text-xs font-bold tabular-nums text-white backdrop-blur-md">0{i + 1}</span>
