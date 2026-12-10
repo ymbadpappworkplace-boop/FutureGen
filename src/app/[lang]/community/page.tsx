@@ -8,8 +8,9 @@ import { Icon } from "@/components/Icon";
 import { Wheel } from "@/components/Logo";
 import { Lit } from "@/components/Lit";
 import { Reveal } from "@/components/Reveal";
-import { MemberDirectory } from "@/components/MemberDirectory";
-import { memberCategories, memberCopy, members } from "@/lib/members";
+import { ProfileButton } from "@/components/ProfileButton";
+import { SectionHead } from "@/components/SectionHead";
+import { leadership, memberCopy, members, team } from "@/lib/members";
 
 // Portrait positions for the hero collage (one per leader, largest first).
 const collage = [
@@ -19,6 +20,10 @@ const collage = [
   "right-[10%] bottom-[0%] h-48 w-48 z-30",
 ];
 
+// Stretched-button classes: the whole card opens the profile, with a focus ring on the card outline.
+const stretch = "text-left after:absolute after:inset-0 after:z-10 after:content-[''] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-lamp";
+const short = (role: string) => role.split(" — ")[0];
+
 export async function generateMetadata({ params }: { params: Promise<{ lang: string }> }): Promise<Metadata> {
   const lang = await getLang(params);
   return { title: memberCopy.title[lang], description: memberCopy.intro[lang] };
@@ -27,12 +32,10 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 export default async function CommunityPage({ params }: { params: Promise<{ lang: string }> }) {
   const lang = await getLang(params);
   const t = ui.community;
-  const count = (c: keyof typeof memberCategories) => members.filter((m) => m.category === c).length;
   const stats = [
     { value: members.length, label: t.stats.members[lang] },
-    { value: Object.keys(memberCategories).length, label: t.stats.groups[lang] },
-    { value: count("priests"), label: t.stats.priests[lang] },
-    { value: count("ambassadors"), label: t.stats.ambassadors[lang] },
+    { value: leadership.length, label: t.stats.office[lang] },
+    { value: team.length, label: t.stats.team[lang] },
   ];
 
   return (
@@ -84,23 +87,91 @@ export default async function CommunityPage({ params }: { params: Promise<{ lang
         </div>
       </header>
 
-      {/* Directory */}
-      <section id="members" className="scroll-mt-24">
-        <div className="wrap pb-8 pt-6">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-lamp">01 · {t.directoryKicker[lang]}</p>
-          <div className="mt-3 flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
-            <h2 className="title max-w-2xl text-3xl sm:text-4xl">{t.directoryTitle[lang]}</h2>
-            <p className="max-w-md text-muted">{t.directoryText[lang]}</p>
-          </div>
+      {/* 01 · Leadership: the President first, then the office bearers in order */}
+      <section id="members" className="scroll-mt-24 pb-[clamp(3rem,6vw,5rem)] pt-4">
+        <div className="wrap">
+          <SectionHead n="01" kicker={t.leadKicker[lang]} title={t.leadTitle[lang]} text={t.leadText[lang]} />
+
+          <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            {leadership.map((m, i) => (
+              <li key={m.id}>
+                <Reveal delay={i * 80} className="h-full">
+                  <article className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${i === 0 ? "border-lamp/60 shadow-lg shadow-lamp/10" : "border-line hover:border-lamp/40"}`}>
+                    <div className="relative aspect-[4/4.6] overflow-hidden bg-gradient-to-br from-lamp/20 via-bg2 to-gen/15">
+                      {m.image && (
+                        <Image src={m.image} alt={m.name[lang]} fill sizes="(min-width: 1024px) 14rem, (min-width: 640px) 33vw, 50vw" className="object-cover object-[50%_12%] transition-transform duration-700 motion-safe:group-hover:scale-105" />
+                      )}
+                      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/35 to-transparent" />
+                      <span aria-hidden="true" className="absolute left-3 top-3 grid h-7 min-w-7 place-items-center rounded-full bg-black/45 px-2 text-xs font-bold tabular-nums text-white backdrop-blur-md">0{i + 1}</span>
+                    </div>
+                    <div className="relative flex flex-1 flex-col px-4 pb-4 pt-5">
+                      <span aria-hidden="true" className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-lamp/60 to-transparent" />
+                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-lamp">{short(m.role[lang])}</p>
+                      <h3 className="mt-1.5 flex-1 text-base font-semibold leading-snug">
+                        <ProfileButton member={m} lang={lang} className={stretch}>{m.name[lang]}</ProfileButton>
+                      </h3>
+                      <span aria-hidden="true" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-muted transition-colors group-hover:text-lamp">
+                        {t.viewProfile[lang]} <Icon name="arrowRight" size={15} className="transition-transform group-hover:translate-x-1" />
+                      </span>
+                    </div>
+                  </article>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
         </div>
-        <MemberDirectory lang={lang} />
       </section>
 
-      {/* Ways to get involved */}
+      {/* 02 · The FutureGen founder and project coordinator (the page's maroon band) */}
+      <section id="team" className="wrap scroll-mt-24 pb-[clamp(3rem,6vw,5rem)]">
+        <div className="grain relative overflow-hidden rounded-5xl bg-vihara p-6 text-white sm:p-9">
+          <Wheel className="spin-slow pointer-events-none absolute -right-20 -top-20 h-80 w-80 text-lamp2 opacity-10" />
+          <div className="relative grid items-center gap-8 lg:grid-cols-[1fr_1.45fr] lg:gap-12">
+            <div>
+              <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-lamp2">
+                <span aria-hidden="true" className="h-px w-8 bg-lamp2/60" />02 · {t.teamKicker[lang]}
+              </p>
+              <h2 className="title mt-4 text-3xl text-white sm:text-4xl">{t.teamTitle[lang]}</h2>
+              <p className="mt-4 leading-relaxed text-white/75">{t.teamText[lang]}</p>
+            </div>
+
+            <ul className="grid gap-3">
+              {team.map((m, i) => (
+                <li key={m.id}>
+                  <Reveal delay={i * 100}>
+                    <article className="group relative flex items-center gap-4 rounded-3xl border border-white/15 bg-white/[0.07] p-3 pr-5 backdrop-blur transition-all duration-300 hover:border-lamp2/60 hover:bg-white/[0.11] sm:gap-5">
+                      <div className={`relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl sm:h-28 sm:w-28 ${i === 0 ? "ring-2 ring-lamp2" : "ring-1 ring-white/25"}`}>
+                        {m.image && (
+                          <Image src={m.image} alt={m.name[lang]} fill sizes="7rem" className="object-cover object-[50%_20%] transition-transform duration-700 motion-safe:group-hover:scale-110" />
+                        )}
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        {i === 0 && (
+                          <span className="mb-1.5 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-lamp2 to-lamp px-2.5 py-0.5 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-[#1b0f02]">
+                            <Icon name="sparkles" size={12} /> {t.founderBadge[lang]}
+                          </span>
+                        )}
+                        <h3 className="text-lg font-semibold leading-snug text-white sm:text-xl">
+                          <ProfileButton member={m} lang={lang} className={`${stretch} focus-visible:after:ring-lamp2`}>{m.name[lang]}</ProfileButton>
+                        </h3>
+                        <p className="mt-0.5 text-sm font-medium text-lamp2">{m.role[lang]}</p>
+                      </div>
+                      <span aria-hidden="true" className="hidden h-10 w-10 shrink-0 place-items-center rounded-full border border-white/25 text-white transition-all group-hover:border-lamp2 group-hover:bg-lamp2 group-hover:text-[#1b0f02] sm:grid">
+                        <Icon name="arrowRight" size={18} />
+                      </span>
+                    </article>
+                  </Reveal>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* 03 · Ways to get involved */}
       <section className="section relative overflow-hidden border-y border-line bg-bg2">
         <div className="wrap">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-lamp">02 · {t.waysKicker[lang]}</p>
-          <h2 className="title mt-3 max-w-2xl text-3xl sm:text-4xl">{t.waysTitle[lang]}</h2>
+          <SectionHead n="03" kicker={t.waysKicker[lang]} title={t.waysTitle[lang]} />
           <ul className="mt-10 grid gap-5 md:grid-cols-3">
             {t.ways.map((w, i) => (
               <li key={i}>
@@ -124,18 +195,19 @@ export default async function CommunityPage({ params }: { params: Promise<{ lang
         </div>
       </section>
 
-      {/* Follow band */}
+      {/* 04 · Follow card */}
       <section className="wrap section">
-        <div className="grain relative overflow-hidden rounded-5xl bg-vihara p-8 text-white sm:p-12">
-          <Wheel className="spin-slow pointer-events-none absolute -right-16 -top-16 h-72 w-72 text-lamp2 opacity-10" />
+        <div className="relative overflow-hidden rounded-5xl border border-line bg-card p-8 shadow-sm sm:p-12">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(60% 120% at 100% 0%, var(--glow), transparent 70%)" }} />
+          <Wheel className="spin-slow pointer-events-none absolute -right-16 -top-16 h-72 w-72 text-lamp opacity-10" />
           <div className="relative grid items-center gap-8 lg:grid-cols-[1fr_auto]">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-lamp2">03 · {t.follow[lang]}</p>
-              <h2 className="title mt-3 max-w-xl text-3xl text-white sm:text-4xl">{t.followText[lang]}</h2>
+              <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-lamp"><span aria-hidden="true" className="h-px w-8 bg-lamp/60" />04 · {t.follow[lang]}</p>
+              <h2 className="title mt-4 max-w-xl text-3xl sm:text-4xl">{t.followText[lang]}</h2>
             </div>
             <div className="flex flex-wrap gap-3">
-              <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" className="btn border border-white/25 bg-white/10 text-white backdrop-blur hover:bg-white/20"><Icon name="facebook" size={18} /> Facebook</a>
-              <a href={siteConfig.social.youtube} target="_blank" rel="noopener noreferrer" className="btn border border-white/25 bg-white/10 text-white backdrop-blur hover:bg-white/20"><Icon name="youtube" size={18} /> YouTube</a>
+              <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" className="btn btn-ghost"><Icon name="facebook" size={18} /> Facebook</a>
+              <a href={siteConfig.social.youtube} target="_blank" rel="noopener noreferrer" className="btn btn-ghost"><Icon name="youtube" size={18} /> YouTube</a>
               <a href={`https://wa.me/${siteConfig.phone.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="btn btn-lamp"><Icon name="whatsapp" size={18} /> WhatsApp</a>
             </div>
           </div>

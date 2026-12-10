@@ -515,17 +515,24 @@ export const ui = {
     heroMeet: { si: "සාමාජිකයින් හමුවන්න", en: "Meet the members" },
     stats: {
       members: { si: "සාමාජිකයින්", en: "Members" },
-      groups: { si: "සාමාජික කාණ්ඩ", en: "Member groups" },
-      priests: { si: "නායක හිමිවරු", en: "Chief priests" },
-      ambassadors: { si: "තානාපතිවරු", en: "Ambassadors" },
+      office: { si: "YMBA නායකත්වය", en: "YMBA leadership" },
+      team: { si: "FutureGen කණ්ඩායම", en: "FutureGen team" },
     },
     guided: { si: "මඟ පෙන්වන්නේ", en: "Guided by" },
-    directoryKicker: { si: "අපේ මිනිසුන්", en: "Our people" },
-    directoryTitle: { si: "වෙනස මෙහෙයවන මුහුණු", en: "The faces behind the change" },
-    directoryText: {
-      si: "උපදේශකයින්, සංඝරත්නය, අධ්‍යක්ෂ මණ්ඩලය සහ තානාපතිවරු: කාණ්ඩය අනුව පෙරන්න හෝ නමින් සොයන්න.",
-      en: "Advisors, the Maha Sangha, the board and our ambassadors: filter by group or search by name.",
+    leadKicker: { si: "නායකත්වය", en: "Leadership" },
+    leadTitle: { si: "කොළඹ YMBA නායකත්වය", en: "The Colombo YMBA leadership" },
+    leadText: {
+      si: "සංගමය සහ FutureGen වැඩසටහන මෙහෙයවන නිලධාරීන්. වැඩි විස්තර සඳහා පැතිකඩක් තෝරන්න.",
+      en: "The office bearers who guide the Association and the FutureGen programme. Select a profile to read more.",
     },
+    teamKicker: { si: "FutureGen කණ්ඩායම", en: "The FutureGen team" },
+    teamTitle: { si: "FutureGen ආරම්භ කළ අය", en: "The people who began FutureGen" },
+    teamText: {
+      si: "නව පරපුරට දහම සහ ඩිජිටල් දැනුම එකට ගෙන යාමේ අදහසට පණ දුන් ආරම්භකයා සහ ව්‍යාපෘති කණ්ඩායම.",
+      en: "The founder and project coordinator who turned an idea into a home for Dhamma and digital learning for the next generation.",
+    },
+    founderBadge: { si: "ආරම්භක", en: "Founder" },
+    viewProfile: { si: "පැතිකඩ බලන්න", en: "View profile" },
     waysKicker: { si: "සම්බන්ධ වන්න", en: "Get involved" },
     waysTitle: { si: "ඔබටත් මෙම ගමනේ කොටස්කරුවෙකු විය හැක", en: "There is a place for you here" },
     followText: {
@@ -1312,7 +1319,7 @@ export const products: Product[] = [
 export const leaders: { name: L; role: L; image: string }[] = [
   { name: { si: "මහේන්ද්‍ර ජයසේකර මහතා", en: "Mr Mahendra Jayasekara" }, role: { si: "සභාපති — YMBA", en: "President — YMBA" }, image: "/mahendra.avif" },
   { name: { si: "සුනිල් එස්. සිරිසේන මහතා", en: "Mr. Sunil S. Sirisena" }, role: { si: "උප සභාපති — YMBA", en: "Vice President — YMBA" }, image: "/sunil.avif" },
-  { name: { si: "ප්‍රශාන්ත අබේකෝන් මහතා", en: "Mr Prashantha Abekoon" }, role: { si: "මහ ලේකම් — YMBA", en: "Secretary General — YMBA" }, image: "/prashantha.avif" },
+  { name: { si: "ප්‍රශාන්ත අබේකෝන් මහතා", en: "Mr Prashantha Abekoon" }, role: { si: "මහ ලේකම් — YMBA", en: "Secretary General — YMBA" }, image: "/prashantha.jpg" },
   { name: { si: "රන්ජන් ද සිල්වා මහතා", en: "Mr. Ranjan de Silva" }, role: { si: "ගරු භාණ්ඩාගාරික — YMBA", en: "Hon. Treasurer — YMBA" }, image: "/ranjan de silva.avif" },
 ];
 

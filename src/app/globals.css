@@ -251,11 +251,17 @@ a:focus-visible .academy-book-cover {
 @keyframes eq { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
 .eq-bar { transform-origin: bottom; animation: eq 0.9s ease-in-out infinite; }
 
+/* community: member profile popup (ProfileButton) */
+@keyframes profile-in { from { opacity: 0; transform: translateY(24px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes profile-fade { from { opacity: 0; } to { opacity: 1; } }
+.profile-dialog[open] { animation: profile-in .35s cubic-bezier(.2, .8, .2, 1); }
+.profile-dialog[open]::backdrop { animation: profile-fade .3s ease-out; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero-in > *, .hero-card, .wheel-in { animation: none; opacity: 1; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
-  .spin-slow, .marquee-track, .globe-ping, .globe-arc, .float-y, .eq-bar { animation: none; }
+  .spin-slow, .marquee-track, .globe-ping, .globe-arc, .float-y, .eq-bar, .profile-dialog[open], .profile-dialog[open]::backdrop { animation: none; }
 }
 
 /* the pointer is the lamp: a warm pool of light follows it across the hero */
