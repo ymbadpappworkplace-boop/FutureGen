@@ -49,7 +49,7 @@ export default async function EventPage({ params }: Props) {
         <div className="absolute inset-0 bg-gradient-to-r from-[#160b08] via-[#160b08]/85 to-[#160b08]/20" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#160b08] via-transparent to-[#160b08]/30" />
         <div className="wrap relative flex min-h-[600px] flex-col justify-between pb-12">
-          <Link href={href(lang, "/events")} className="inline-flex w-fit items-center gap-2 text-sm font-semibold text-white/75 hover:text-white"><Icon name="arrowRight" size={16} className="rotate-180" />{ui.events.all[lang]}</Link>
+          <Link href={href(lang, "/events")} className="inline-flex min-h-10 w-fit items-center gap-2 text-sm font-semibold text-white/75 hover:text-white"><Icon name="arrowRight" size={16} className="rotate-180" />{ui.events.all[lang]}</Link>
           <div className="grid items-end gap-10 lg:grid-cols-[1.25fr_.75fr]">
             <div className="hero-in max-w-4xl">
               <span className="inline-flex rounded-full border border-white/20 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-[.15em] text-lamp2 backdrop-blur">{ui.events.badgeUpcoming[lang]}</span>

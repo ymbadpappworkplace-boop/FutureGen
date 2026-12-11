@@ -53,13 +53,22 @@ function ProfileDialog({ member, lang, onClose }: { member: Member; lang: Lang; 
     <dialog
       ref={ref}
       aria-labelledby={titleId}
-      onClose={onClose}
+      // dev Strict Mode runs the effect twice: the first cleanup's async "close" event lands after
+      // showModal() has reopened the dialog, so only treat it as a real close when it is shut
+      onClose={(e) => { if (!e.currentTarget.open) onClose(); }}
       onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}
-      className="profile-dialog m-auto max-h-[calc(100dvh-1.5rem)] w-[min(60rem,calc(100%-1.5rem))] overflow-hidden rounded-4xl border border-line bg-card p-0 text-fg shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm"
+      className="profile-dialog m-auto max-h-[calc(100dvh-1.5rem)] w-[min(60rem,calc(100%-1.5rem))] overflow-y-auto overscroll-contain rounded-4xl border border-line bg-card p-0 text-fg shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm md:overflow-hidden"
     >
-      <div className="grid max-h-[calc(100dvh-1.5rem)] md:grid-cols-[19rem_1fr]">
+      {/* zero-height sticky row: the close button stays at the dialog's top-right even while it scrolls */}
+      <div className="sticky top-0 z-20 flex h-0 justify-end">
+        <button type="button" onClick={() => ref.current?.close()} aria-label={t.close[lang]} className="icon-btn mr-4 mt-4 border border-line bg-card/90 shadow-md backdrop-blur">
+          <Icon name="x" size={20} />
+        </button>
+      </div>
+      {/* phones: the whole dialog scrolls (photo, then details); md+: side by side, the details column scrolls */}
+      <div className="grid md:grid-cols-[19rem_1fr]">
         {/* Portrait panel */}
-        <div className="relative h-64 overflow-hidden bg-gradient-to-br from-lamp/30 via-bg2 to-gen/20 sm:h-80 md:h-auto md:min-h-[32rem]">
+        <div className="relative h-56 overflow-hidden bg-gradient-to-br from-lamp/30 via-bg2 to-gen/20 min-[400px]:h-64 sm:h-80 md:h-auto md:min-h-[min(32rem,calc(100dvh-1.5rem))]">
           <Wheel className="pointer-events-none absolute -bottom-16 -left-16 h-64 w-64 text-lamp opacity-10" />
           {member.image ? (
             <Image src={member.image} alt={member.name[lang]} fill sizes="(min-width: 768px) 19rem, 100vw" className="object-cover object-top" />
@@ -79,10 +88,7 @@ function ProfileDialog({ member, lang, onClose }: { member: Member; lang: Lang; 
         </div>
 
         {/* Details */}
-        <div className="relative overflow-y-auto p-6 sm:p-9">
-          <button type="button" onClick={() => ref.current?.close()} aria-label={t.close[lang]} className="icon-btn absolute right-4 top-4 bg-card/80 backdrop-blur">
-            <Icon name="x" size={20} />
-          </button>
+        <div className="relative p-6 sm:p-9 md:max-h-[calc(100dvh-1.5rem)] md:overflow-y-auto md:overscroll-contain">
           <p className="flex items-center gap-3 pr-12 text-sm font-semibold uppercase tracking-[0.18em] text-lamp">
             <span aria-hidden="true" className="h-px w-8 bg-lamp/60" />
             {t.about[lang]}

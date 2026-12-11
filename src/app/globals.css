@@ -57,6 +57,9 @@
     text-rendering: optimizeLegibility;
     line-height: 1.6;
     min-height: 100dvh;
+    /* safety net: decorative glows / wheels must never cause sideways scrolling on phones.
+       clip (not hidden) keeps body from becoming a scroll container, so position: sticky still works */
+    overflow-x: clip;
   }
   /* Sinhala glyph stacks are taller than Latin ones: give them room */
   html[lang="si"] body { line-height: 1.8; }

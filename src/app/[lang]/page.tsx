@@ -170,7 +170,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
             <span className="text-gradient">{t.quote[lang]}</span>
             <span aria-hidden="true" className="text-lamp">&rdquo;</span>
           </blockquote>
-          <Link href={href(lang, `/events/${featured.slug}`)} className="group mt-10 inline-flex items-center gap-2 font-semibold text-lamp">
+          <Link href={href(lang, `/events/${featured.slug}`)} className="group mt-10 inline-flex min-h-10 items-center gap-2 font-semibold text-lamp">
             {t.quoteCta[lang]}
             <Icon name="arrowRight" size={18} className="transition-transform motion-safe:group-hover:translate-x-1" />
           </Link>
@@ -248,7 +248,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
                   <span aria-hidden="true" className="mb-7 grid h-14 w-14 place-items-center rounded-3xl bg-gradient-to-br from-lamp2 to-lamp text-[#1b0f02] shadow-lg ring-4 ring-white/10">
                     <Icon name="users" size={26} />
                   </span>
-                  <h2 className="display text-4xl leading-tight sm:text-5xl lg:text-6xl">{t.ctaTitle[lang]}</h2>
+                  <h2 className="display text-3xl leading-tight min-[400px]:text-4xl sm:text-5xl xl:text-6xl">{t.ctaTitle[lang]}</h2>
                   <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/75">{t.ctaText[lang]}</p>
                   <div className="mt-9 flex flex-wrap gap-3">
                     <Link href={href(lang, "/join")} className="btn btn-lamp group">

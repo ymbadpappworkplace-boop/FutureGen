@@ -28,7 +28,7 @@ function CallMockup({ lang }: { lang: Lang }) {
   const home = worldwideEvent.zones.find((z) => z.tz === "Asia/Colombo");
   return (
     <div className="relative" aria-hidden="true">
-      <div className="absolute -inset-6 rounded-[3rem] bg-gen/25 blur-3xl" />
+      <div className="absolute -inset-y-6 inset-x-0 rounded-[3rem] sm:-inset-x-2 bg-gen/25 blur-3xl" />
       <div className="relative overflow-hidden rounded-[1.75rem] border border-white/10 bg-[#0b1220] p-3 shadow-[0_40px_80px_-30px_rgba(0,20,60,.8)] sm:p-4">
         <div className="flex items-center gap-3 px-1 pb-3">
           <span className="flex gap-1.5"><span className="h-3 w-3 rounded-full bg-[#ff5f57]" /><span className="h-3 w-3 rounded-full bg-[#febc2e]" /><span className="h-3 w-3 rounded-full bg-[#28c840]" /></span>
@@ -164,13 +164,13 @@ export default async function WorldwideEventPage({ params }: { params: Promise<{
       {/* Agenda */}
       <section className="wrap pb-16 sm:pb-24">
         <Reveal><h2 className="display text-3xl sm:text-5xl">{w.agendaTitle[lang]}</h2></Reveal>
-        <ol className="relative mt-10 grid gap-5 md:grid-cols-5">
-          <li aria-hidden="true" className="absolute left-0 right-0 top-6 hidden h-px bg-gradient-to-r from-gen via-lamp to-vihara md:block" />
+        <ol className="relative mt-10 grid gap-5 lg:grid-cols-5">
+          <li aria-hidden="true" className="absolute left-0 right-0 top-6 hidden h-px bg-gradient-to-r from-gen via-lamp to-vihara lg:block" />
           {w.agenda.map((item, i) => (
             <li key={i} className="relative">
-              <Reveal delay={i * 90} className="flex gap-4 md:block">
+              <Reveal delay={i * 90} className="flex gap-4 lg:block">
                 <span className="relative z-10 grid h-12 w-12 shrink-0 place-items-center rounded-full bg-gradient-to-br from-gen to-[#0b2a66] text-sm font-bold text-white shadow-[0_10px_24px_-10px_rgba(0,87,184,.8)] ring-4 ring-bg tabular-nums">{String(i + 1).padStart(2, "0")}</span>
-                <span className="surface block flex-1 rounded-2xl p-4 font-semibold leading-snug md:mt-5 md:min-h-[6.5rem]">{item[lang]}</span>
+                <span className="surface block flex-1 rounded-2xl p-4 font-semibold leading-snug lg:mt-5 lg:min-h-[6.5rem]">{item[lang]}</span>
               </Reveal>
             </li>
           ))}

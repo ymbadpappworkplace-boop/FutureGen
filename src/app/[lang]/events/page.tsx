@@ -253,12 +253,12 @@ export default async function EventsPage({ params }: { params: Promise<{ lang: s
                 <span className="inline-flex items-center gap-2 rounded-full bg-red-500/90 px-3 py-1 text-xs font-bold uppercase tracking-wide"><span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white" />{t.worldwide.live[lang]} · Zoom</span>
                 <span className="text-sm font-semibold uppercase tracking-[.14em] text-white/55">02 · {t.tracks.worldwide.title[lang]}</span>
               </div>
-              <div className="mt-7 flex items-center gap-6">
-                <div className="grid h-24 w-24 shrink-0 place-content-center rounded-3xl bg-white text-center text-[#050f2a] shadow-xl sm:h-28 sm:w-28">
+              <div className="mt-7 flex items-center gap-4 sm:gap-6">
+                <div className="grid h-20 w-20 shrink-0 place-content-center rounded-3xl bg-white text-center text-[#050f2a] shadow-xl sm:h-28 sm:w-28">
                   <span className="text-xs font-bold uppercase tracking-widest text-red-500">{wwMonth}</span>
-                  <strong className="text-5xl font-bold leading-none tabular-nums sm:text-6xl">{wwDay}</strong>
+                  <strong className="text-4xl font-bold leading-none tabular-nums sm:text-6xl">{wwDay}</strong>
                 </div>
-                <h2 className="display text-3xl sm:text-5xl">{t.worldwide.title[lang]}</h2>
+                <h2 className="display text-[1.4rem] min-[400px]:text-3xl sm:text-5xl lg:text-4xl xl:text-5xl">{t.worldwide.title[lang]}</h2>
               </div>
               <p className="mt-6 max-w-2xl text-white/75">{t.worldwide.intro[lang]}</p>
               <p className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-white/85">

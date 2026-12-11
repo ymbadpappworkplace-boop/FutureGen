@@ -43,7 +43,7 @@ export default async function PostPage({ params }: Props) {
     <article className="pb-12 pt-28 sm:pt-36">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <div className="wrap">
-        <Link href={href(lang, "/blog")} className="inline-flex items-center gap-2 text-sm font-semibold text-muted hover:text-fg">
+        <Link href={href(lang, "/blog")} className="inline-flex min-h-10 items-center gap-2 text-sm font-semibold text-muted hover:text-fg">
           <Icon name="arrowRight" size={16} className="rotate-180" />
           {ui.blog.back[lang]}
         </Link>

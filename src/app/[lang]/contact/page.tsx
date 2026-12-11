@@ -23,8 +23,8 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
         <aside className="surface rounded-4xl p-6 sm:p-8">
           <h2 className="title text-xl">{t.reach[lang]}</h2>
           <ul className="mt-5 grid gap-4">
-            <li><a href={`mailto:${siteConfig.email}`} className="flex items-center gap-3 font-medium"><Icon name="mail" className="text-lamp" />{siteConfig.email}</a></li>
-            <li><a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`} className="flex items-center gap-3 font-medium"><Icon name="phone" className="text-lamp" />{siteConfig.phone}</a></li>
+            <li><a href={`mailto:${siteConfig.email}`} className="flex min-h-11 items-center gap-3 break-all font-medium"><Icon name="mail" className="shrink-0 text-lamp" />{siteConfig.email}</a></li>
+            <li><a href={`tel:${siteConfig.phone.replace(/\s/g, "")}`} className="flex min-h-11 items-center gap-3 font-medium"><Icon name="phone" className="text-lamp" />{siteConfig.phone}</a></li>
             <li className="flex items-center gap-3 font-medium"><Icon name="pin" className="text-lamp" />{siteConfig.address[lang]}</li>
           </ul>
         </aside>

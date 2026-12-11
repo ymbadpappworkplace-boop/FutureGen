@@ -42,7 +42,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
               <Icon name="sparkles" size={14} className="text-lamp" />
               {t.founded[lang]} · {t.bornAt[lang]}
             </p>
-            <h1 className="display mt-6 text-[clamp(2.75rem,7vw,5.5rem)]">
+            <h1 className="display mt-6 text-[clamp(2.25rem,8vw,5.5rem)]">
               <span className="text-gradient">{t.title[lang]}</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg text-muted sm:text-xl">{t.intro[lang]}</p>
@@ -148,8 +148,8 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
                   <div className={`lg:row-start-1 ${left ? "lg:col-start-1 lg:pr-12" : "lg:col-start-3 lg:pl-12"}`}>
                     <Reveal delay={i * 60}>
                       <Lit className="group relative overflow-hidden rounded-4xl border border-line bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-lamp/40 hover:shadow-xl sm:p-8">
-                        <div className="flex items-baseline justify-between gap-3">
-                          <span className="display text-3xl sm:text-4xl"><span className="text-gradient">{c.year[lang]}</span></span>
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                          <span className="display text-[1.7rem] min-[400px]:text-3xl sm:text-4xl"><span className="text-gradient">{c.year[lang]}</span></span>
                           <span className="text-xs font-semibold tracking-[0.14em] text-muted">{String(i + 1).padStart(2, "0")} / {String(t.chapters.length).padStart(2, "0")}</span>
                         </div>
                         <h3 className="title mt-4 text-2xl">{c.title[lang]}</h3>
@@ -211,7 +211,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
               </Reveal>
             ))}
           </div>
-          <ul className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          <ul className="mt-5 grid gap-3 min-[400px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
             {t.platformPills.map((p, i) => (
               <li key={i} className="flex items-center gap-3 rounded-2xl border border-line bg-card px-4 py-3">
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-lamp/15 text-lamp"><Icon name="check" size={16} /></span>
@@ -230,10 +230,10 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
             {t.values.map((v, i) => (
               <li key={i}>
                 <Reveal delay={i * 120} className="h-full">
-                  <div className="group relative h-full overflow-hidden rounded-4xl border border-line bg-card p-8 transition-all duration-300 hover:-translate-y-1 hover:border-lamp/40 hover:shadow-xl">
+                  <div className="group relative h-full overflow-hidden rounded-4xl border border-line bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-lamp/40 hover:shadow-xl lg:p-8">
                     <Wheel className="pointer-events-none absolute -bottom-12 -right-12 h-40 w-40 text-lamp opacity-[0.06] transition-opacity duration-500 group-hover:opacity-[0.14]" />
                     <span className="display text-6xl"><span className="text-gradient">{String(i + 1).padStart(2, "0")}</span></span>
-                    <h3 className="title mt-6 text-3xl">{v.title[lang]}</h3>
+                    <h3 className="title mt-6 text-2xl lg:text-3xl">{v.title[lang]}</h3>
                     <p className="mt-3 leading-relaxed text-muted">{v.text[lang]}</p>
                   </div>
                 </Reveal>

@@ -31,7 +31,7 @@ export default async function JoinPage({ params }: { params: Promise<{ lang: str
         <div className="wrap relative grid items-start gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <div className="hero-in lg:sticky lg:top-28">
             <p className="chip inline-flex items-center gap-2"><Icon name="heart" size={14} className="text-lamp" />{j.eyebrow[lang]}</p>
-            <h1 className="display mt-6 text-[clamp(2.5rem,6vw,4.75rem)]">
+            <h1 className="display mt-6 text-[clamp(2.1rem,8vw,4.75rem)] lg:text-[clamp(2.75rem,4.5vw,3.6rem)]">
               {j.heroLead[lang]} <span className="text-gradient">{j.heroAccent[lang]}</span>
             </h1>
             <p className="mt-6 max-w-lg text-lg text-muted sm:text-xl">{t.joinIntro[lang]}</p>
@@ -68,8 +68,8 @@ export default async function JoinPage({ params }: { params: Promise<{ lang: str
       <section className="section border-y border-line bg-bg2">
         <div className="wrap">
           <SectionHead n="01" kicker={j.stepsKicker[lang]} title={j.stepsTitle[lang]} center />
-          <ol className="relative mt-14 grid gap-5 md:grid-cols-3">
-            <span aria-hidden="true" className="absolute left-[16%] right-[16%] top-10 hidden h-px bg-gradient-to-r from-lamp/0 via-lamp/50 to-lamp/0 md:block" />
+          <ol className="relative mt-14 grid gap-5 lg:grid-cols-3">
+            <span aria-hidden="true" className="absolute left-[16%] right-[16%] top-10 hidden h-px bg-gradient-to-r from-lamp/0 via-lamp/50 to-lamp/0 lg:block" />
             {j.steps.map((s, i) => (
               <li key={i}>
                 <Reveal delay={i * 120} className="h-full">

@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
 
 function SectionTitle({ children, aside }: { children: React.ReactNode; aside?: React.ReactNode }) {
   return (
-    <Reveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <Reveal className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
       <h2 className="display flex items-center gap-4 text-3xl sm:text-5xl">
         <span aria-hidden="true" className="h-10 w-1.5 shrink-0 rounded-full bg-gradient-to-b from-lamp to-vihara" />
         {children}
@@ -95,12 +95,12 @@ export default async function AcademyPage({ params }: { params: Promise<{ lang: 
             <Wheel className="spin-slow absolute -bottom-24 -right-20 h-80 w-80 opacity-10" />
             <div className="relative grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:items-center">
               <p className="text-lg leading-relaxed sm:text-xl">{t.intro[lang]}</p>
-              <ul className="grid grid-cols-3 gap-3">
+              <ul className="grid gap-3 min-[480px]:grid-cols-3">
                 {stats.map((s) => (
-                  <li key={s.label} className="rounded-2xl border border-white/10 bg-white/5 p-4 text-center backdrop-blur">
-                    <Icon name={s.icon} size={20} className="mx-auto text-lamp" />
-                    <p className="mt-2 text-3xl font-bold tabular-nums text-white">{s.n}</p>
-                    <p className="mt-1 text-xs leading-snug opacity-80">{s.label}</p>
+                  <li key={s.label} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 backdrop-blur min-[480px]:block min-[480px]:p-4 min-[480px]:text-center">
+                    <Icon name={s.icon} size={20} className="shrink-0 text-lamp min-[480px]:mx-auto" />
+                    <p className="text-2xl font-bold tabular-nums text-white min-[480px]:mt-2 min-[480px]:text-3xl">{s.n}</p>
+                    <p className="text-sm leading-snug opacity-80 min-[480px]:mt-1 min-[480px]:text-xs">{s.label}</p>
                   </li>
                 ))}
               </ul>

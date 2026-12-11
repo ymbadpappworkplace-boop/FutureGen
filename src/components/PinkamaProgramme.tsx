@@ -97,7 +97,10 @@ export function PinkamaProgramme({ lang }: { lang: Lang }) {
         {contacts.map(([sn, en, display, number]) => <div key={number} className="border-t border-white/30 pt-4">
           <h3 className="font-bold">{si ? sn : en}</h3>
           <p>{display}</p>
-          <div className="mt-3 flex gap-5 underline"><a href={`tel:+${number}`}>{si ? "අමතන්න" : "Call"}</a><a href={`https://wa.me/${number}`}>WhatsApp</a></div>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <a href={`tel:+${number}`} className="inline-flex min-h-10 items-center rounded-full border border-white/25 bg-white/10 px-4 text-sm font-semibold hover:bg-white/20">{si ? "අමතන්න" : "Call"}</a>
+            <a href={`https://wa.me/${number}`} className="inline-flex min-h-10 items-center rounded-full border border-white/25 bg-white/10 px-4 text-sm font-semibold hover:bg-white/20">WhatsApp</a>
+          </div>
         </div>)}
       </div>
       <a className="btn btn-lamp" href={channel || "https://wa.me/94777701035?text=" + encodeURIComponent(si ? "පිංකම් පිළිබඳ WhatsApp නාලිකාවේ සබැඳිය ලබා දෙන්න." : "Please share the WhatsApp channel link for pinkama updates.")}>

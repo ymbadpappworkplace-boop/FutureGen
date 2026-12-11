@@ -51,7 +51,7 @@ export default async function BlogPage({ params }: { params: Promise<{ lang: str
               <span className="text-gradient">{t.title[lang]}</span>
             </h1>
             <p className="mt-6 max-w-xl text-lg text-muted sm:text-xl">{t.intro[lang]}</p>
-            <div className="mt-10 grid max-w-xl grid-cols-2 gap-3 sm:grid-cols-4">
+            <div className="mt-10 grid max-w-xl grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
               {mosaic.map(({ cat }) => (
                 <div key={cat} className="surface relative overflow-hidden rounded-2xl px-4 py-3">
                   <span className="absolute inset-x-0 top-0 h-0.5" style={{ background: categoryAccent[cat] }} />

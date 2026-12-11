@@ -141,19 +141,19 @@ export default async function CommunityPage({ params }: { params: Promise<{ lang
               {team.map((m, i) => (
                 <li key={m.id}>
                   <Reveal delay={i * 100}>
-                    <article className="group relative flex items-center gap-4 rounded-3xl border border-white/15 bg-white/[0.07] p-3 pr-5 backdrop-blur transition-all duration-300 hover:border-lamp2/60 hover:bg-white/[0.11] sm:gap-5">
-                      <div className={`relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl sm:h-28 sm:w-28 ${i === 0 ? "ring-2 ring-lamp2" : "ring-1 ring-white/25"}`}>
+                    <article className="group relative flex items-center gap-4 rounded-3xl border border-white/15 bg-white/[0.07] p-3 pr-4 backdrop-blur transition-all duration-300 hover:border-lamp2/60 hover:bg-white/[0.11] min-[400px]:gap-4 min-[400px]:pr-5 sm:gap-5">
+                      <div className={`relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl min-[400px]:h-24 min-[400px]:w-24 sm:h-28 sm:w-28 ${i === 0 ? "ring-2 ring-lamp2" : "ring-1 ring-white/25"}`}>
                         {m.image && (
                           <Image src={m.image} alt={m.name[lang]} fill sizes="7rem" className="object-cover object-[50%_20%] transition-transform duration-700 motion-safe:group-hover:scale-110" />
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
                         {i === 0 && (
-                          <span className="mb-1.5 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-lamp2 to-lamp px-2.5 py-0.5 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-[#1b0f02]">
+                          <span className="mb-1.5 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-lamp2 to-lamp px-2.5 py-0.5 text-[0.7rem] font-bold uppercase tracking-wide text-[#1b0f02] min-[400px]:tracking-[0.12em]">
                             <Icon name="sparkles" size={12} /> {t.founderBadge[lang]}
                           </span>
                         )}
-                        <h3 className="text-lg font-semibold leading-snug text-white sm:text-xl">
+                        <h3 className="text-base font-semibold leading-snug text-white min-[400px]:text-lg sm:text-xl">
                           <ProfileButton member={m} lang={lang} className={`${stretch} focus-visible:after:ring-lamp2`}>{m.name[lang]}</ProfileButton>
                         </h3>
                         <p className="mt-0.5 text-sm font-medium text-lamp2">{m.role[lang]}</p>
