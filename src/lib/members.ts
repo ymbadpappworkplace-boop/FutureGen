@@ -70,11 +70,11 @@ export const leadership: Member[] = [
     id: "prasantha",
     category: "advisors",
     image: "/prashantha.jpg",
-    name: { en: "Mr. Prasantha Abeykoon", si: "ප්‍රසාන්ත අබේකෝන් මහතා" },
+    name: { en: "Mr. Prasantha Abeykoon", si: "ප්‍රසන්ත අබේකෝන් මහතා" },
     role: { en: "Hon. General Secretary — Colombo YMBA", si: "ගරු මහ ලේකම් — කොළඹ YMBA" },
     bio: {
       en: ["As Honorary General Secretary, Mr. Prasantha Abeykoon serves on the executive leadership of the Colombo YMBA, supporting the administration of the Association and its programmes."],
-      si: ["ගරු මහ ලේකම්වරයා ලෙස ප්‍රසාන්ත අබේකෝන් මහතා කොළඹ YMBA විධායක නායකත්වයේ සේවය කරමින් සංගමයේ පරිපාලනයට සහ එහි වැඩසටහන්වලට සහාය වෙයි."],
+      si: ["ගරු මහ ලේකම්වරයා ලෙස ප්‍රසන්ත අබේකෝන් මහතා කොළඹ YMBA විධායක නායකත්වයේ සේවය කරමින් සංගමයේ පරිපාලනයට සහ එහි වැඩසටහන්වලට සහාය වෙයි."],
     },
   },
   {

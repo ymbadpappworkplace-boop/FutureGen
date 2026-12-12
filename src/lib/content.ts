@@ -1320,7 +1320,7 @@ export const products: Product[] = [
 export const leaders: { name: L; role: L; image: string }[] = [
   { name: { si: "මහේන්ද්‍ර ජයසේකර මහතා", en: "Mr Mahendra Jayasekara" }, role: { si: "සභාපති — YMBA", en: "President — YMBA" }, image: "/mahendra.avif" },
   { name: { si: "සුනිල් එස්. සිරිසේන මහතා", en: "Mr. Sunil S. Sirisena" }, role: { si: "උප සභාපති — YMBA", en: "Vice President — YMBA" }, image: "/sunil.avif" },
-  { name: { si: "ප්‍රශාන්ත අබේකෝන් මහතා", en: "Mr Prashantha Abekoon" }, role: { si: "මහ ලේකම් — YMBA", en: "Secretary General — YMBA" }, image: "/prashantha.jpg" },
+  { name: { si: "ප්‍රසන්ත අබේකෝන් මහතා", en: "Mr Prashantha Abekoon" }, role: { si: "මහ ලේකම් — YMBA", en: "Secretary General — YMBA" }, image: "/prashantha.jpg" },
   { name: { si: "රන්ජන් ද සිල්වා මහතා", en: "Mr. Ranjan de Silva" }, role: { si: "ගරු භාණ්ඩාගාරික — YMBA", en: "Hon. Treasurer — YMBA" }, image: "/ranjan de silva.avif" },
 ];
 
