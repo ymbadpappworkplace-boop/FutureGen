@@ -78,6 +78,7 @@ Server: Cover (`Cover {seed, className?, children?}` and `Book {seed, title, bad
 - Component classes defined in globals.css: `.wrap` (centred container, max 74rem), `.section` (vertical padding), `.display`, `.title`, `.text-gradient`, `.glass`, `.surface`, `.btn` with `.btn-lamp`, `.btn-ink` or `.btn-ghost`, `.icon-btn`, `.chip`, `.field` (form input), `.lit`, `.skip`, plus animation helpers (`.hero-card`, `.wheel-in`, `.spin-slow`, `.marquee-track`, `.snap-row`, `.academy-book*`, `.lamp-hero`, `.globe-ping`, `.globe-arc`, `.float-y`, `.eq-bar`, `.profile-dialog`). Extra radii: `rounded-4xl` and `rounded-5xl`.
 - Responsive: `body` has `overflow-x: clip` as a safety net against decorative glows causing sideways scroll (use `clip`, not `hidden`, so `position: sticky` keeps working). Don't rely on it: keep decorative layers inside their box (`inset-x-0`, not negative x insets on phones). Because of the desktop sidebar, multi-column layouts that squeeze long Sinhala words at 1024px should switch at `lg`, not `md`. Large headings use `clamp()` or `min-[400px]:` steps so words don't break at 320px. Tap targets are at least `min-h-10`.
 - Fonts come from `--ff`: Noto Sans Sinhala first, then the Apple system font, then Inter.
+- Requirements: the full SRS is `docs/SRS.md`; update it when features or requirements change.
 - Images live in `public/` (webp, avif and png; some file names contain spaces). Blog image credits are in `public/blog/SOURCES.md`.
 
 ## Rules

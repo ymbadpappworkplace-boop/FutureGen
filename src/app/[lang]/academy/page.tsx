@@ -55,9 +55,6 @@ export default async function AcademyPage({ params }: { params: Promise<{ lang: 
               {t.quote[lang]}
             </blockquote>
             <div className="mt-10 flex flex-wrap gap-3">
-              <a href={siteConfig.appUrl} target="_blank" rel="noopener noreferrer" className="btn btn-lamp">
-                <Icon name="cap" size={18} /> {t.openDsms[lang]}
-              </a>
               <a href={NAS_PRODUCTS_URL} target="_blank" rel="noopener noreferrer" className="btn btn-ghost">
                 <Icon name="globe" size={18} /> {tp.browseAll[lang]}
               </a>

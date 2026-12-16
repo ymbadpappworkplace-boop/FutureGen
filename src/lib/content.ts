@@ -64,11 +64,7 @@ export const ui = {
     },
     eyebrow: { si: "පංසලෙන් ගමට ගම පංසලට", en: "From the temple to the village, from the village to the temple" },
     line1: { si: "Welcome to Your New", en: "Welcome to Your New" },
-    line2: { si: "Online Knowledge Hub", en: "Online Knowledge Hub" },
-    sub: {
-      si: '"DSMS මෘදුකාංගය හරහා ලාංකීය බෞද්ධ අධ්‍යාපනය ශක්තිමත් කරමින්, පරම්පරා අතර පාලමක් නිර්මාණය කිරීමට සහ අතීත ප්‍රඥාව ඩිජිටල් අනාගතයකට ගෙන එන්නට දරන වෑයමකි."',
-      en: '"DSMS මෘදුකාංගය හරහා ලාංකීය බෞද්ධ අධ්‍යාපනය ශක්තිමත් කරමින්, පරම්පරා අතර පාලමක් නිර්මාණය කිරීමට සහ අතීත ප්‍රඥාව ඩිජිටල් අනාගතයකට ගෙන එන්නට දරන වෑයමකි."',
-    },
+    line2: { si: "Knowledge Hub", en: "Knowledge Hub" },
     ctaEvents: { si: "පිංකම් බලන්න", en: "See events" },
     ctaJoin: { si: "සාමාජික වන්න", en: "Become a member" },
     ctaRegisterPinkama: { si: "පිංකමට ලියාපදිංචි වන්න", en: "Register the Pinkama" },

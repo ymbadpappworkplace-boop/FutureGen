@@ -64,7 +64,6 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
               <br />
               <span className="text-gradient">{t.line2[lang]}</span>
             </h1>
-            <p className="mt-6 max-w-xl text-lg text-muted sm:text-xl">{t.sub[lang]}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href={href(lang, "/events")} className="btn btn-lamp">
                 {t.ctaEvents[lang]}
