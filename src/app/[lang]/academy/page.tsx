@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { courses, products, ui } from "@/lib/content";
 import { getLang, href } from "@/lib/i18n";
@@ -149,19 +150,35 @@ export default async function AcademyPage({ params }: { params: Promise<{ lang: 
         <div className="wrap">
           <SectionTitle>{t.howTitle[lang]}</SectionTitle>
           <ol className="relative mt-12 grid gap-6 md:grid-cols-3">
-            <li aria-hidden="true" className="absolute left-[16%] right-[16%] top-8 hidden h-px bg-gradient-to-r from-lamp/0 via-lamp/60 to-lamp/0 md:block" />
             {t.steps.map((s, i) => (
-              <li key={i}>
+              <li key={i} className="relative">
                 <Reveal delay={i * 140} className="h-full">
-                  <div className="surface group relative h-full overflow-hidden rounded-[1.75rem] p-7 text-center transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl">
-                    <span aria-hidden="true" className="pointer-events-none absolute -right-2 -top-6 text-[7rem] font-black leading-none text-fg/[0.04]">{i + 1}</span>
-                    <span className="relative mx-auto grid h-16 w-16 place-items-center rounded-full bg-gradient-to-br from-lamp to-[#c9650a] text-[#1b0f02] shadow-lg ring-8 ring-bg transition duration-500 group-hover:rotate-12">
-                      <Icon name={s.icon} size={26} />
-                    </span>
-                    <h3 className="title mt-6 text-xl">{s.title[lang]}</h3>
-                    <p className="mt-2 text-muted">{s.text[lang]}</p>
-                  </div>
+                  <article className="group relative flex h-full flex-col overflow-hidden rounded-4xl border border-line bg-card p-2 transition-all duration-300 hover:-translate-y-1.5 hover:border-lamp/50 hover:shadow-2xl hover:shadow-lamp/10">
+                    {/* photo header */}
+                    <div className="relative aspect-[16/11] overflow-hidden rounded-[1.6rem] bg-bg2">
+                      <Image src={s.image} alt="" fill sizes="(min-width: 768px) 24rem, 100vw" style={{ objectPosition: s.focus }} className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-105" />
+                      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/50 via-black/5 to-transparent" />
+                      <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-black/40 px-3 py-1 text-xs font-semibold text-white backdrop-blur-md">
+                        <span className="grid h-5 w-5 place-items-center rounded-full bg-gradient-to-br from-lamp2 to-lamp text-[0.7rem] font-bold tabular-nums text-[#1b0f02]">{i + 1}</span>
+                        <span aria-hidden="true">/ {t.steps.length}</span>
+                      </span>
+                    </div>
+
+                    <div className="relative flex flex-1 flex-col px-5 pb-6 sm:px-6">
+                      <span aria-hidden="true" className="-mt-7 grid h-14 w-14 place-items-center rounded-3xl border-4 border-card bg-gradient-to-br from-lamp2 to-lamp text-[#1b0f02] shadow-lg shadow-lamp/25 transition-transform duration-300 motion-safe:group-hover:-rotate-6">
+                        <Icon name={s.icon} size={24} />
+                      </span>
+                      <h3 className="title mt-4 text-xl sm:text-2xl">{s.title[lang]}</h3>
+                      <p className="mt-2 leading-relaxed text-muted">{s.text[lang]}</p>
+                    </div>
+                  </article>
                 </Reveal>
+                {/* arrow between steps */}
+                {i < t.steps.length - 1 && (
+                  <span aria-hidden="true" className="absolute -right-[1.875rem] top-1/2 z-10 hidden h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-line bg-card text-lamp shadow-md md:grid">
+                    <Icon name="chevronRight" size={18} />
+                  </span>
+                )}
               </li>
             ))}
           </ol>

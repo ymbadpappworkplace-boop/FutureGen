@@ -18,6 +18,7 @@ import { DeviceMockup } from "@/components/DeviceMockup";
 import { Leaders } from "@/components/Leaders";
 import { BlogExplorer } from "@/components/BlogExplorer";
 import { SectionHead } from "@/components/SectionHead";
+import { leadership, portrait } from "@/lib/members";
 
 export const revalidate = 3600; // refresh hourly so "next / recent" labels stay correct
 
@@ -155,25 +156,59 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
       </section>
 
       {/* ───────── Statement ───────── */}
-      <section className="relative overflow-hidden py-24 sm:py-32">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(45% 60% at 50% 50%, var(--glow), transparent 75%)" }} />
-        <Wheel className="spin-slow pointer-events-none absolute left-1/2 top-1/2 h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 text-lamp opacity-[0.05]" />
-        <Reveal className="wrap relative mx-auto max-w-4xl text-center">
-          <p className="inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-lamp">
-            <span aria-hidden="true" className="h-px w-8 bg-lamp/60" />
-            {t.quoteLead[lang]}
-            <span aria-hidden="true" className="h-px w-8 bg-lamp/60" />
-          </p>
-          <blockquote className="display mt-8 text-3xl !leading-[1.2] sm:text-5xl lg:text-6xl">
-            <span aria-hidden="true" className="text-lamp">&ldquo;</span>
-            <span className="text-gradient">{t.quote[lang]}</span>
-            <span aria-hidden="true" className="text-lamp">&rdquo;</span>
-          </blockquote>
-          <Link href={href(lang, `/events/${featured.slug}`)} className="group mt-10 inline-flex min-h-10 items-center gap-2 font-semibold text-lamp">
-            {t.quoteCta[lang]}
-            <Icon name="arrowRight" size={18} className="transition-transform motion-safe:group-hover:translate-x-1" />
-          </Link>
-        </Reveal>
+      <section className="relative overflow-hidden py-20 sm:py-28">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(50% 70% at 30% 50%, var(--glow), transparent 75%)" }} />
+        <div className="wrap relative">
+          <Reveal>
+            <figure className="relative overflow-hidden rounded-5xl border border-line bg-card px-7 py-10 shadow-sm sm:px-12 sm:py-14 lg:px-16">
+              {/* ornaments: gold rule, oversized quote mark, faint wheel */}
+              <span aria-hidden="true" className="absolute inset-y-10 left-0 w-1 rounded-r-full bg-gradient-to-b from-lamp2 via-lamp to-vihara sm:inset-y-14" />
+              <span aria-hidden="true" className="pointer-events-none absolute -top-10 left-4 select-none font-serif text-[11rem] leading-none text-lamp/10 sm:left-8 sm:text-[14rem]">&ldquo;</span>
+              <Wheel className="spin-slow pointer-events-none absolute -bottom-24 -right-24 h-80 w-80 text-lamp opacity-[0.06]" />
+
+              <div className="relative grid items-center gap-10 lg:grid-cols-[1fr_18rem] lg:gap-14">
+                <div>
+                  <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-lamp">
+                    <span aria-hidden="true" className="h-px w-8 bg-lamp/60" />
+                    {t.quoteLead[lang]}
+                  </p>
+                  <blockquote className="display mt-6 text-[1.75rem] !leading-[1.2] min-[400px]:text-3xl sm:text-4xl xl:text-5xl">
+                    <p>{t.quote[lang]}</p>
+                  </blockquote>
+                  <figcaption className="mt-8 flex items-center gap-3">
+                    <span aria-hidden="true" className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-lamp2 to-lamp p-2 text-vihara shadow-md shadow-lamp/20">
+                      <Wheel className="h-full w-full" />
+                    </span>
+                    <span className="min-w-0 leading-tight">
+                      <span className="block font-semibold">YMBA FutureGen</span>
+                      <cite className="block text-sm not-italic text-muted">{featured.title[lang]}</cite>
+                    </span>
+                  </figcaption>
+                </div>
+
+                {/* the event this statement belongs to */}
+                <div className="surface relative overflow-hidden rounded-4xl p-5 sm:p-6">
+                  <span aria-hidden="true" className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-lamp2 to-lamp" />
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-lamp">{isPast ? t.recentEvent[lang] : t.nextEvent[lang]}</p>
+                  <ul className="mt-4 grid gap-3 text-sm">
+                    <li className="flex items-start gap-3">
+                      <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-lamp/15 text-lamp"><Icon name="calendar" size={16} /></span>
+                      <span className="pt-1.5 font-medium">{formatDate(featured.date, lang)}</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <span aria-hidden="true" className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-lamp/15 text-lamp"><Icon name="pin" size={16} /></span>
+                      <span className="pt-1.5 text-muted">{featured.venue[lang]}</span>
+                    </li>
+                  </ul>
+                  <Link href={href(lang, `/events/${featured.slug}`)} className="btn btn-lamp group mt-6 w-full">
+                    {t.quoteCta[lang]}
+                    <Icon name="arrowRight" size={18} className="transition-transform motion-safe:group-hover:translate-x-1" />
+                  </Link>
+                </div>
+              </div>
+            </figure>
+          </Reveal>
+        </div>
       </section>
 
       {/* ───────── 03 · Academy shelf ───────── */}
@@ -242,42 +277,89 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
               <div aria-hidden="true" className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-lamp/25 blur-3xl" />
               <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 right-1/4 h-72 w-72 rounded-full bg-lamp/15 blur-3xl" />
 
-              <div className="relative grid items-center gap-12 lg:grid-cols-[1.2fr_1fr]">
+              <Wheel className="spin-slow pointer-events-none absolute -bottom-28 -left-28 h-80 w-80 text-lamp2 opacity-[0.07]" />
+
+              <div className="relative grid items-center gap-12 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
                 <div>
-                  <span aria-hidden="true" className="mb-7 grid h-14 w-14 place-items-center rounded-3xl bg-gradient-to-br from-lamp2 to-lamp text-[#1b0f02] shadow-lg ring-4 ring-white/10">
-                    <Icon name="users" size={26} />
-                  </span>
-                  <h2 className="display text-3xl leading-tight min-[400px]:text-4xl sm:text-5xl xl:text-6xl">{t.ctaTitle[lang]}</h2>
+                  <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-lamp2">
+                    <span aria-hidden="true" className="h-px w-8 bg-lamp2/60" />{t.ctaKicker[lang]}
+                  </p>
+                  <h2 className="display mt-5 text-3xl leading-tight min-[400px]:text-4xl sm:text-5xl xl:text-6xl">{t.ctaTitle[lang]}</h2>
                   <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/75">{t.ctaText[lang]}</p>
-                  <div className="mt-9 flex flex-wrap gap-3">
+
+                  {/* why it's easy */}
+                  <ul className="mt-7 grid gap-2.5 sm:grid-cols-3 sm:gap-3">
+                    {ui.contact.join.trust.map((item) => (
+                      <li key={item.en} className="flex items-center gap-2.5 rounded-2xl border border-white/15 bg-white/[0.06] px-3 py-2.5 text-sm font-medium text-white/90 backdrop-blur">
+                        <span aria-hidden="true" className="grid h-6 w-6 shrink-0 place-items-center rounded-full bg-gradient-to-br from-lamp2 to-lamp text-[#1b0f02]">
+                          <Icon name="check" size={13} />
+                        </span>
+                        {item[lang]}
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="mt-8 flex flex-wrap gap-3">
                     <Link href={href(lang, "/join")} className="btn btn-lamp group">
                       {t.ctaButton[lang]}
                       <Icon name="arrowRight" size={18} className="transition-transform motion-safe:group-hover:translate-x-1" />
                     </Link>
                     <Link href={href(lang, "/community")} className="btn border border-white/25 bg-white/10 text-white backdrop-blur hover:bg-white/20">
-                      {ui.nav.community[lang]}
+                      <Icon name="users" size={18} /> {ui.nav.community[lang]}
                     </Link>
+                  </div>
+
+                  {/* the people behind it */}
+                  <div className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-white/10 pt-6">
+                    <div className="flex -space-x-3">
+                      {leadership.filter((m) => m.image).slice(0, 5).map((m) => (
+                        <span key={m.id} className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-vihara bg-white/10 ring-1 ring-lamp2/40">
+                          <Image src={m.image!} alt={m.name[lang]} fill sizes="40px" style={portrait(m).img} className="object-cover" />
+                        </span>
+                      ))}
+                    </div>
+                    <p className="text-sm text-white/70">{t.ctaPeople[lang]}</p>
                   </div>
                 </div>
 
-                {/* community orbiting the wheel */}
-                <div aria-hidden="true" className="relative mx-auto hidden aspect-square w-full max-w-[20rem] sm:block">
-                  <div className="absolute inset-[6%] rounded-full border border-dashed border-lamp2/25" />
-                  <div className="absolute inset-[24%] rounded-full border border-lamp2/20" />
-                  <div className="spin-slow absolute inset-[6%]">
-                    {[0, 72, 144, 216, 288].map((deg, i) => (
-                      <span
-                        key={deg}
-                        className="absolute left-1/2 top-1/2 grid h-11 w-11 place-items-center rounded-full border border-white/25 bg-white/10 text-lamp2 shadow-lg backdrop-blur"
-                        style={{ transform: `rotate(${deg}deg) translateY(-8.8rem) rotate(-${deg}deg) translate(-50%, -50%)` }}
-                      >
-                        <Icon name={i % 2 ? "user" : "heart"} size={18} />
+                {/* a stylised digital membership card */}
+                <div aria-hidden="true" className="relative mx-auto hidden w-full max-w-[24rem] py-8 sm:block">
+                  <div className="absolute inset-x-6 inset-y-8 rotate-6 rounded-4xl bg-gradient-to-br from-lamp2/60 to-lamp/30 blur-[1px]" />
+                  <div className="float-y relative -rotate-3 overflow-hidden rounded-4xl border border-white/20 bg-gradient-to-br from-white/[0.16] to-white/[0.04] p-6 shadow-2xl backdrop-blur-md">
+                    <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-lamp2/25 blur-2xl" />
+                    <Wheel className="pointer-events-none absolute -bottom-12 -right-12 h-48 w-48 text-lamp2 opacity-15" />
+
+                    <div className="relative flex items-center justify-between gap-3">
+                      <span className="flex items-center gap-2.5">
+                        <span className="grid h-10 w-10 place-items-center rounded-2xl bg-gradient-to-br from-lamp2 to-lamp p-1.5 text-vihara"><Wheel className="h-full w-full" /></span>
+                        <span className="text-sm font-bold leading-tight">YMBA<br /><span className="text-lamp2">FutureGen</span></span>
                       </span>
-                    ))}
+                      <span className="rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-white/80">{t.ctaCard.label[lang]}</span>
+                    </div>
+
+                    {/* chip */}
+                    <div className="relative mt-8 grid h-9 w-12 grid-cols-3 gap-px overflow-hidden rounded-lg bg-[#1b0f02]/25 p-px">
+                      {Array.from({ length: 6 }, (_, k) => <span key={k} className="bg-gradient-to-br from-lamp2 to-lamp" />)}
+                    </div>
+
+                    <div className="relative mt-6">
+                      <p className="text-xl font-semibold tracking-wide">{t.ctaCard.name[lang]}</p>
+                      <p className="mt-0.5 text-sm text-lamp2">{t.ctaCard.role[lang]}</p>
+                    </div>
+
+                    <div className="relative mt-6 flex items-end justify-between gap-3 border-t border-white/15 pt-4">
+                      <span className="font-mono text-sm tracking-[0.25em] text-white/60">FG · ••••</span>
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-lamp2/15 px-2.5 py-1 text-xs font-semibold text-lamp2">
+                        <span className="h-1.5 w-1.5 motion-safe:animate-pulse rounded-full bg-lamp2" />{t.ctaCard.status[lang]}
+                      </span>
+                    </div>
                   </div>
-                  <div className="absolute inset-[34%] grid place-items-center rounded-full bg-gradient-to-br from-lamp2 to-lamp p-4 text-vihara shadow-[0_0_0_10px_rgba(255,217,120,0.12),0_0_60px_rgba(243,165,29,0.45)]">
-                    <Wheel className="spin-slow h-full w-full" />
-                  </div>
+
+                  {/* floating "two minutes" badge */}
+                  <span className="absolute -left-2 bottom-2 inline-flex items-center gap-2 rounded-2xl bg-card px-3.5 py-2.5 text-sm font-semibold text-fg shadow-xl">
+                    <span className="grid h-8 w-8 place-items-center rounded-xl bg-gradient-to-br from-lamp2 to-lamp text-[#1b0f02]"><Icon name="clock" size={16} /></span>
+                    {ui.contact.join.trust[0][lang]}
+                  </span>
                 </div>
               </div>
             </div>

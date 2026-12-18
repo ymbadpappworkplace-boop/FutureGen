@@ -177,7 +177,7 @@ Hero (lamp animation, countdown), partner logo strip, then numbered sections: 01
 ### 3.8 Community and About
 | ID | Requirement | Pri |
 |---|---|---|
-| FR-COM-1 | `/community` shall show leadership (ordered), founder and coordinator band, get-involved cards and follow links. | M |
+| FR-COM-1 | `/community` shall show leadership (ordered, followed by the FutureGen founder and coordinator in the same grid), get-involved cards and follow links. | M |
 | FR-COM-2 | Every person card shall open a modal profile (bio, lists) via a native `<dialog>`. Only people in `members.ts` shall appear. | M |
 | FR-COM-3 | The profile dialog shall be keyboard accessible, closable with a visible button, and scrollable on phones. | M |
 | FR-ABT-1 | `/about` shall present story, milestones timeline, audiences, purpose (mission/vision/platform), values, leadership and motto. | M |

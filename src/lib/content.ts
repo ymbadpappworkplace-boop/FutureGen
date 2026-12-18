@@ -145,6 +145,14 @@ export const ui = {
       en: "Join the YMBA family. It takes two minutes.",
     },
     ctaButton: { si: "ආරම්භ කරමු", en: "Let's go" },
+    ctaKicker: { si: "සාමාජිකත්වය", en: "Membership" },
+    ctaPeople: { si: "කොළඹ YMBA නායකත්වය මඟ පෙන්වයි", en: "Guided by the Colombo YMBA leadership" },
+    ctaCard: {
+      label: { si: "ඩිජිටල් සාමාජිකත්වය", en: "Digital membership" },
+      name: { si: "ඔබේ නම", en: "Your name" },
+      role: { si: "FutureGen සාමාජික", en: "FutureGen member" },
+      status: { si: "සක්‍රීය", en: "Active" },
+    },
     kickers: {
       pillars: { si: "ගවේෂණය කරන්න", en: "Explore" },
       blog: { si: "කියවන්න", en: "Read" },
@@ -360,6 +368,8 @@ export const ui = {
     steps: [
       {
         icon: "cap",
+        image: "/academy/step-choose.jpg",
+        focus: "50% 62%",
         title: { si: "පාඨමාලාව තෝරන්න", en: "Choose a course" },
         text: {
           si: "ඔබේ ශ්‍රේණියට හෝ විභාගයට ගැළපෙන පාඨමාලාව තෝරන්න.",
@@ -368,6 +378,8 @@ export const ui = {
       },
       {
         icon: "sparkles",
+        image: "/academy/step-ai.jpg",
+        focus: "50% 38%",
         title: { si: "AI සමඟ ඉගෙනගන්න", en: "Study with AI" },
         text: {
           si: "NotebookLM මගින් සාරාංශ, පුහුණු ප්‍රශ්න සහ ශ්‍රව්‍ය විග්‍රහ ලබාගන්න.",
@@ -376,13 +388,15 @@ export const ui = {
       },
       {
         icon: "users",
+        image: "/academy/step-teacher.jpg",
+        focus: "50% 40%",
         title: { si: "ගුරුවරයා සමඟ සමාලෝචනය", en: "Review with your teacher" },
         text: {
           si: "ඉගෙනගත් දේ ඔබේ ගුරුවරයා සමඟ සාකච්ඡා කර තහවුරු කරගන්න.",
           en: "Talk through what you learned with your teacher to make it stick.",
         },
       },
-    ] as { icon: "cap" | "sparkles" | "users"; title: L; text: L }[],
+    ] as { icon: "cap" | "sparkles" | "users"; image: string; focus: string; title: L; text: L }[],
     openDsms: { si: "DSMS හරහා පිවිසෙන්න", en: "Open in DSMS" },
   },
   products: {
@@ -414,6 +428,8 @@ export const ui = {
     features: [
       {
         icon: "check",
+        image: "/software/attendance.jpg",
+        focus: "50% 50%",
         title: { si: "පැමිණීම", en: "Attendance" },
         text: {
           si: "ඉක්මනින් පැමිණීම සටහන් කර වාර්තා එක බැල්මකින් බලන්න.",
@@ -422,6 +438,8 @@ export const ui = {
       },
       {
         icon: "chart",
+        image: "/software/results.jpg",
+        focus: "50% 45%",
         title: { si: "ප්‍රතිඵල සහ වාර්තා", en: "Results & reports" },
         text: {
           si: "විභාග ප්‍රතිඵල ඇතුළත් කර සිසු ප්‍රගති වාර්තා සකසන්න.",
@@ -430,6 +448,8 @@ export const ui = {
       },
       {
         icon: "bell",
+        image: "/software/notices.jpg",
+        focus: "50% 50%",
         title: { si: "දැනුම්දීම්", en: "Notices" },
         text: {
           si: "දෙමාපියන්ට සහ සිසුන්ට දැනුම්දීම් සහ පිංකම් ආරාධනා යවන්න.",
@@ -438,6 +458,8 @@ export const ui = {
       },
       {
         icon: "users",
+        image: "/software/people.jpg",
+        focus: "50% 62%",
         title: { si: "සිසු සහ ගුරු වාර්තා", en: "People records" },
         text: {
           si: "සිසුන්, ගුරුවරුන් සහ ශ්‍රේණි එක් තැනක කළමනාකරණය කරන්න.",
@@ -446,6 +468,8 @@ export const ui = {
       },
       {
         icon: "cap",
+        image: "/software/academy.jpg",
+        focus: "50% 50%",
         title: { si: "ඇකඩමි පාඨමාලා", en: "Academy courses" },
         text: {
           si: "FutureGen ඇකඩමි පාඨමාලා වෙත ඇප් එකෙන්ම පිවිසෙන්න.",
@@ -454,18 +478,105 @@ export const ui = {
       },
       {
         icon: "smartphone",
+        image: "/software/mobile.jpg",
+        focus: "50% 45%",
         title: { si: "ජංගම දුරකථනයට ගැළපේ", en: "Made for mobile" },
         text: {
           si: "ඕනෑම තැනක සිට දුරකථනයෙන් භාවිතා කරන්න.",
           en: "Use it from your phone, wherever you are.",
         },
       },
-    ] as { icon: "check" | "chart" | "bell" | "users" | "cap" | "smartphone"; title: L; text: L }[],
+    ] as { icon: "check" | "chart" | "bell" | "users" | "cap" | "smartphone"; image: string; focus: string; title: L; text: L }[],
     mock: {
       attendance: { si: "අද පැමිණීම", en: "Today's attendance" },
       results: { si: "ප්‍රතිඵල", en: "Results" },
       notice: { si: "නව දැනුම්දීමක්", en: "New notice" },
       grades: { si: "ශ්‍රේණි", en: "Grades" },
+    },
+    // /software page
+    eyebrow: { si: "YMBA FutureGen ඩිජිටල් මෙවලමක්", en: "A YMBA FutureGen digital tool" },
+    madeFor: { si: "සඳහා නිර්මිතයි", en: "Made for" },
+    kickers: {
+      features: { si: "විශේෂාංග", en: "Features" },
+      audiences: { si: "කාටද", en: "Who it's for" },
+      start: { si: "ආරම්භය", en: "Get started" },
+    },
+    featuresText: {
+      si: "දහම් පාසලක් පවත්වාගෙන යාමට අවශ්‍ය සියල්ල එකම ඇප් එකක.",
+      en: "Everything a Dahampasal needs to run, in one app.",
+    },
+    audiencesTitle: { si: "දහම් පාසලේ සැමට", en: "For everyone in the Dahampasal" },
+    audiences: [
+      {
+        icon: "home",
+        image: "/software/principals.jpg",
+        focus: "50% 62%",
+        title: { si: "විදුහල්පතිවරුන්", en: "Principals" },
+        text: {
+          si: "සිසුන්, ගුරුවරුන් සහ ශ්‍රේණි එක් තැනකින් කළමනාකරණය කර පැමිණීම සහ ප්‍රතිඵල වාර්තා බලන්න.",
+          en: "Manage students, teachers and grades in one place, and follow attendance and results reports.",
+        },
+      },
+      {
+        icon: "cap",
+        image: "/software/teachers.jpg",
+        focus: "50% 35%",
+        title: { si: "ගුරුවරුන්", en: "Teachers" },
+        text: {
+          si: "පැමිණීම සටහන් කර, ලකුණු ඇතුළත් කර, ඇකඩමි පාඨමාලා පන්තියට ගෙන එන්න.",
+          en: "Mark attendance, enter marks and bring Academy courses into the classroom.",
+        },
+      },
+      {
+        icon: "users",
+        image: "/software/parents.jpg",
+        focus: "50% 50%",
+        title: { si: "දෙමාපියන්", en: "Parents" },
+        text: {
+          si: "දැනුම්දීම් සහ පිංකම් ආරාධනා ලබාගෙන දහම් පාසල සමඟ සම්බන්ධව සිටින්න.",
+          en: "Receive notices and event invitations and stay connected with the Dahampasal.",
+        },
+      },
+      {
+        icon: "user",
+        image: "/software/students.jpg",
+        focus: "50% 40%",
+        title: { si: "සිසුන්", en: "Students" },
+        text: {
+          si: "තමන්ගේ පැමිණීම, ලකුණු සහ ප්‍රගතිය බලා ඇකඩමි පාඨමාලා හරහා ඕනෑම වේලාවක ඉගෙන ගන්න.",
+          en: "See your own attendance, marks and progress, and keep learning any time with Academy courses.",
+        },
+      },
+      {
+        icon: "book",
+        image: "/software/dhamma-schools.jpg",
+        focus: "50% 55%",
+        title: { si: "දහම් පාසල්", en: "Dhamma schools" },
+        text: {
+          si: "සම්පූර්ණ දහම් පාසල එක් ඩිජිටල් පද්ධතියකින් පවත්වාගෙන යන්න: කඩදාසි ලේඛන අඩුයි, නිවැරදි වාර්තා වැඩියි.",
+          en: "Run the whole Dhamma school from one digital system: less paperwork and more accurate records.",
+        },
+      },
+    ] as { icon: "home" | "cap" | "users" | "user" | "book"; image: string; focus: string; title: L; text: L }[],
+    startTitle: { si: "පියවර තුනකින් ආරම්භ කරන්න", en: "Get started in three steps" },
+    start: [
+      {
+        title: { si: "ඇප් එක විවෘත කරන්න", en: "Open the app" },
+        text: { si: "ඕනෑම බ්‍රවුසරයකින් හෝ දුරකථනයෙන් DSMS වෙත පිවිසෙන්න.", en: "Open DSMS in any browser or on your phone." },
+      },
+      {
+        title: { si: "ප්‍රවේශය ඉල්ලන්න", en: "Request access" },
+        text: { si: "ඔබේ දහම් පාසල සඳහා ප්‍රවේශය ලබාගැනීමට අප හා සම්බන්ධ වන්න.", en: "Contact us to request access for your Dahampasal." },
+      },
+      {
+        title: { si: "භාවිතය ආරම්භ කරන්න", en: "Start using it" },
+        text: { si: "පැමිණීම, ප්‍රතිඵල සහ දැනුම්දීම් එකම තැනකින් කළමනාකරණය කරන්න.", en: "Manage attendance, results and notices from one place." },
+      },
+    ] as { title: L; text: L }[],
+    ctaTitle: { si: "DSMS ඔබේ දහම් පාසලට ගෙන එන්න", en: "Bring DSMS to your Dahampasal" },
+    ctaText: {
+      si: "ප්‍රශ්න තිබේද? ඇප් එක උත්සාහ කරන්න, නැතහොත් අප හා කතා කරන්න.",
+      en: "Have questions? Try the app, or talk to us.",
     },
   },
   community: {
@@ -477,6 +588,7 @@ export const ui = {
     ways: [
       {
         icon: "heart",
+        image: "/community/member.jpg",
         title: { si: "සාමාජිකයෙකු වන්න", en: "Become a member" },
         text: {
           si: "පිංකම්, වැඩසටහන් සහ ඇකඩමිය සඳහා පූර්ණ ප්‍රවේශය ලබාගන්න.",
@@ -487,6 +599,7 @@ export const ui = {
       },
       {
         icon: "users",
+        image: "/community/volunteer.jpg",
         title: { si: "ස්වේච්ඡා සේවකයෙකු වන්න", en: "Volunteer" },
         text: {
           si: "ඔබේ කාලය සහ කුසලතා පිංකම් සහ සහන වැඩසටහන් සඳහා දායක කරන්න.",
@@ -497,6 +610,7 @@ export const ui = {
       },
       {
         icon: "book",
+        image: "/community/write.jpg",
         title: { si: "ලිපියක් ලියන්න", en: "Write for us" },
         text: {
           si: "ධර්මය, අධ්‍යාපනය හෝ තාක්ෂණය ගැන ඔබේ අදහස් බෙදාගන්න.",
@@ -505,7 +619,7 @@ export const ui = {
         path: "/contact",
         cta: { si: "ලිපියක් යවන්න", en: "Pitch an article" },
       },
-    ] as { icon: "heart" | "users" | "book"; title: L; text: L; path: string; cta: L }[],
+    ] as { icon: "heart" | "users" | "book"; image: string; title: L; text: L; path: string; cta: L }[],
     follow: { si: "අප සමඟ රැඳී සිටින්න", en: "Follow along" },
     eyebrow: { si: "YMBA FutureGen ප්‍රජාව", en: "The YMBA FutureGen community" },
     heroJoin: { si: "ප්‍රජාවට එක්වන්න", en: "Join the community" },
@@ -519,16 +633,9 @@ export const ui = {
     leadKicker: { si: "නායකත්වය", en: "Leadership" },
     leadTitle: { si: "කොළඹ YMBA නායකත්වය", en: "The Colombo YMBA leadership" },
     leadText: {
-      si: "සංගමය සහ FutureGen වැඩසටහන මෙහෙයවන නිලධාරීන්. වැඩි විස්තර සඳහා පැතිකඩක් තෝරන්න.",
-      en: "The office bearers who guide the Association and the FutureGen programme. Select a profile to read more.",
+      si: "සංගමය සහ FutureGen වැඩසටහන මෙහෙයවන නිලධාරීන්, FutureGen ආරම්භක හිමියන් සහ ව්‍යාපෘති සම්බන්ධීකාරක. වැඩි විස්තර සඳහා පැතිකඩක් තෝරන්න.",
+      en: "The office bearers who guide the Association, with the FutureGen founder and project coordinator. Select a profile to read more.",
     },
-    teamKicker: { si: "FutureGen කණ්ඩායම", en: "The FutureGen team" },
-    teamTitle: { si: "FutureGen ආරම්භ කළ අය", en: "The people who began FutureGen" },
-    teamText: {
-      si: "නව පරපුරට දහම සහ ඩිජිටල් දැනුම එකට ගෙන යාමේ අදහසට පණ දුන් ආරම්භකයා සහ ව්‍යාපෘති කණ්ඩායම.",
-      en: "The founder and project coordinator who turned an idea into a home for Dhamma and digital learning for the next generation.",
-    },
-    founderBadge: { si: "ආරම්භක", en: "Founder" },
     viewProfile: { si: "පැතිකඩ බලන්න", en: "View profile" },
     waysKicker: { si: "සම්බන්ධ වන්න", en: "Get involved" },
     waysTitle: { si: "ඔබටත් මෙම ගමනේ කොටස්කරුවෙකු විය හැක", en: "There is a place for you here" },
@@ -981,7 +1088,7 @@ export const events: EventItem[] = [
   {
     slug: "thesaththa-gnana-ashirwada-maha-pujawa",
     programme: "puja",
-    date: "2027-01-31T18:00:00+05:30",
+    date: "2027-02-27T18:00:00+05:30",
     seed: 0,
     title: {
       si: "තෙසැත්තෑ ඥාන ආශිර්වාද මහා පූජාව",
@@ -1002,12 +1109,12 @@ export const events: EventItem[] = [
     story: {
       si: [
         "අපේම මිනිසුන් වෙනුවෙන්...! ගංවතුරින් සහ නායයෑම් වලින් මියගිය සැමට පිං පැමිණවීමටත්, අවතැන් වූ අය වෙනුවෙන් සහන සැලසීමටත් YMBA FutureGen විසින් තෙසැත්තෑ ඥාන ආශිර්වාද මහා පූජාව සහිත පිංකම් මාලාවක් සංවිධානය කරයි.",
-        "පූජාව බොරැල්ල තිලකරත්නාරාම පුරාණ මහා විහාරයේදී 2027 ජනවාරි 31 වන දින සවස 6.00 ට පැවැත්වේ.",
+        "පූජාව බොරැල්ල තිලකරත්නාරාම පුරාණ මහා විහාරයේදී 2027 පෙබරවාරි 27 වන දින සවස 6.00 ට පැවැත්වේ.",
         "ව්‍යසනය ඉක්මනින් අමතක වෙයි; එහෙත් එයින් පීඩාවට පත් පවුල්වල දුක අමතක නොවේ. මේ මොහොතේ ඔවුන් සමඟ සිටිමු.",
       ],
       en: [
         "For our very own people…! In memory of everyone lost to floods and landslides, and in support of those who were displaced, YMBA FutureGen presents the Thesaththa Gnana Ashirwada Maha Puja and a series of merit-making programmes.",
-        "The puja takes place at Thilakarathnarama Purana Maha Viharaya, Borella, on 31 January 2027 at 6.00 pm.",
+        "The puja takes place at Thilakarathnarama Purana Maha Viharaya, Borella, on 27 February 2027 at 6.00 pm.",
         "Headlines move on quickly, but the grief of affected families does not. Let us stand with them.",
       ],
     },

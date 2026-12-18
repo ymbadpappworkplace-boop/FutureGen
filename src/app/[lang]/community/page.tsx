@@ -87,108 +87,94 @@ export default async function CommunityPage({ params }: { params: Promise<{ lang
         </div>
       </header>
 
-      {/* 01 · Leadership: the President first, then the office bearers in order */}
+      {/* 01 · Leadership: the President first, then the office bearers in order, then the FutureGen founder and coordinator */}
       <section id="members" className="scroll-mt-24 pb-[clamp(3rem,6vw,5rem)] pt-4">
         <div className="wrap">
           <SectionHead n="01" kicker={t.leadKicker[lang]} title={t.leadTitle[lang]} text={t.leadText[lang]} />
 
-          <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-            {leadership.map((m, i) => (
-              <li key={m.id}>
-                <Reveal delay={i * 80} className="h-full">
-                  <article className={`group relative flex h-full flex-col overflow-hidden rounded-3xl border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${i === 0 ? "border-lamp/60 shadow-lg shadow-lamp/10" : "border-line hover:border-lamp/40"}`}>
-                    <div className="relative aspect-[4/4.6] overflow-hidden bg-gradient-to-br from-lamp/20 via-bg2 to-gen/15">
-                      {m.image && (
-                        <div className="absolute inset-0" style={portrait(m).zoom}>
-                          <Image src={m.image} alt={m.name[lang]} fill sizes="(min-width: 1024px) 14rem, (min-width: 640px) 33vw, 50vw" style={portrait(m).img} className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-105" />
-                        </div>
-                      )}
-                      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/35 to-transparent" />
-                      <span aria-hidden="true" className="absolute left-3 top-3 grid h-7 min-w-7 place-items-center rounded-full bg-black/45 px-2 text-xs font-bold tabular-nums text-white backdrop-blur-md">0{i + 1}</span>
-                    </div>
-                    <div className="relative flex flex-1 flex-col px-4 pb-4 pt-5">
-                      <span aria-hidden="true" className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-lamp/60 to-transparent" />
-                      <p className="text-xs font-semibold uppercase tracking-[0.12em] text-lamp">{short(m.role[lang])}</p>
-                      <h3 className="mt-1.5 flex-1 text-base font-semibold leading-snug">
-                        <ProfileButton member={m} lang={lang} className={stretch}>{m.name[lang]}</ProfileButton>
-                      </h3>
-                      <span aria-hidden="true" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-muted transition-colors group-hover:text-lamp">
-                        {t.viewProfile[lang]} <Icon name="arrowRight" size={15} className="transition-transform group-hover:translate-x-1" />
-                      </span>
-                    </div>
-                  </article>
-                </Reveal>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      {/* 02 · The FutureGen founder and project coordinator (the page's maroon band) */}
-      <section id="team" className="wrap scroll-mt-24 pb-[clamp(3rem,6vw,5rem)]">
-        <div className="grain relative overflow-hidden rounded-5xl bg-vihara p-6 text-white sm:p-9">
-          <Wheel className="spin-slow pointer-events-none absolute -right-20 -top-20 h-80 w-80 text-lamp2 opacity-10" />
-          <div className="relative grid items-center gap-8 lg:grid-cols-[1fr_1.45fr] lg:gap-12">
-            <div>
-              <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-lamp2">
-                <span aria-hidden="true" className="h-px w-8 bg-lamp2/60" />02 · {t.teamKicker[lang]}
-              </p>
-              <h2 className="title mt-4 text-3xl text-white sm:text-4xl">{t.teamTitle[lang]}</h2>
-              <p className="mt-4 leading-relaxed text-white/75">{t.teamText[lang]}</p>
-            </div>
-
-            <ul className="grid gap-3">
-              {team.map((m, i) => (
+          <ul className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+            {members.map((m, i) => {
+              // The President and the FutureGen founder get the gold treatment.
+              const featured = i === 0 || m.id === team[0]?.id;
+              return (
                 <li key={m.id}>
-                  <Reveal delay={i * 100}>
-                    <article className="group relative flex items-center gap-4 rounded-3xl border border-white/15 bg-white/[0.07] p-3 pr-4 backdrop-blur transition-all duration-300 hover:border-lamp2/60 hover:bg-white/[0.11] min-[400px]:gap-4 min-[400px]:pr-5 sm:gap-5">
-                      <div className={`relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl min-[400px]:h-24 min-[400px]:w-24 sm:h-28 sm:w-28 ${i === 0 ? "ring-2 ring-lamp2" : "ring-1 ring-white/25"}`}>
-                        {m.image && (
-                          <Image src={m.image} alt={m.name[lang]} fill sizes="7rem" className="object-cover object-[50%_20%] transition-transform duration-700 motion-safe:group-hover:scale-110" />
-                        )}
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        {i === 0 && (
-                          <span className="mb-1.5 inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-lamp2 to-lamp px-2.5 py-0.5 text-[0.7rem] font-bold uppercase tracking-wide text-[#1b0f02] min-[400px]:tracking-[0.12em]">
-                            <Icon name="sparkles" size={12} /> {t.founderBadge[lang]}
+                  <Reveal delay={i * 70} className="h-full">
+                    <article className={`group relative isolate flex h-full flex-col items-center overflow-hidden rounded-4xl border bg-card px-3 pb-4 pt-7 text-center transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-lamp/10 sm:px-4 ${featured ? "border-lamp/50 shadow-lg shadow-lamp/10" : "border-line hover:border-lamp/40"}`}>
+                      {/* gold accent bar: always on for featured cards, slides in on hover for the rest */}
+                      <span aria-hidden="true" className={`absolute inset-x-0 top-0 h-1 origin-left bg-gradient-to-r from-lamp2 via-lamp to-lamp2 transition-transform duration-500 ${featured ? "" : "scale-x-0 group-hover:scale-x-100"}`} />
+                      {/* soft glow and a faint Dhamma wheel behind the portrait */}
+                      <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 -z-10 h-32 bg-gradient-to-b to-transparent ${featured ? "from-lamp/20" : "from-lamp/[0.08] transition-colors duration-300 group-hover:from-lamp/15"}`} />
+                      <Wheel className="pointer-events-none absolute -right-8 -top-8 -z-10 h-28 w-28 text-lamp opacity-[0.07] transition-transform duration-[1.2s] motion-safe:group-hover:rotate-45" />
+                      <span aria-hidden="true" className="absolute left-4 top-4 text-[0.7rem] font-bold tabular-nums tracking-wider text-muted/70">0{i + 1}</span>
+
+                      {/* portrait box with an offset frame */}
+                      <div className="relative">
+                        <span aria-hidden="true" className={`absolute inset-0 translate-x-1.5 translate-y-1.5 rounded-3xl transition-transform duration-300 group-hover:translate-x-2 group-hover:translate-y-2 ${featured ? "bg-gradient-to-br from-lamp2 to-lamp" : "bg-lamp/15"}`} />
+                        <div className={`relative h-24 w-24 overflow-hidden rounded-3xl border bg-gradient-to-br from-lamp/20 via-bg2 to-gen/15 min-[400px]:h-28 min-[400px]:w-28 lg:h-32 lg:w-32 ${featured ? "border-lamp/70" : "border-line"}`}>
+                          {m.image && (
+                            <div className="absolute inset-0" style={portrait(m).zoom}>
+                              <Image src={m.image} alt={m.name[lang]} fill sizes="8rem" style={portrait(m).img} className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-110" />
+                            </div>
+                          )}
+                          <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/25 to-transparent" />
+                        </div>
+                        {featured && (
+                          <span aria-hidden="true" className="absolute -right-2 -top-2 grid h-7 w-7 place-items-center rounded-full border-2 border-card bg-gradient-to-br from-lamp2 to-lamp text-[#1b0f02] shadow-md">
+                            <Icon name="sparkles" size={13} />
                           </span>
                         )}
-                        <h3 className="text-base font-semibold leading-snug text-white min-[400px]:text-lg sm:text-xl">
-                          <ProfileButton member={m} lang={lang} className={`${stretch} focus-visible:after:ring-lamp2`}>{m.name[lang]}</ProfileButton>
-                        </h3>
-                        <p className="mt-0.5 text-sm font-medium text-lamp2">{m.role[lang]}</p>
                       </div>
-                      <span aria-hidden="true" className="hidden h-10 w-10 shrink-0 place-items-center rounded-full border border-white/25 text-white transition-all group-hover:border-lamp2 group-hover:bg-lamp2 group-hover:text-[#1b0f02] sm:grid">
-                        <Icon name="arrowRight" size={18} />
+
+                      <p className={`mt-5 rounded-full px-2.5 py-0.5 text-[0.65rem] font-bold uppercase tracking-[0.12em] ${featured ? "bg-gradient-to-r from-lamp2 to-lamp text-[#1b0f02]" : "bg-lamp/10 text-lamp"}`}>{short(m.role[lang])}</p>
+                      <h3 className="mt-2 flex-1 text-sm font-semibold leading-snug sm:text-[0.95rem]">
+                        <ProfileButton member={m} lang={lang} className={stretch}>{m.name[lang]}</ProfileButton>
+                      </h3>
+
+                      <span aria-hidden="true" className="mt-4 flex w-full items-center justify-between gap-2 border-t border-line pt-3 text-xs font-semibold text-muted transition-colors group-hover:text-lamp">
+                        <span className="truncate">{t.viewProfile[lang]}</span>
+                        <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-line transition-all duration-300 group-hover:border-lamp group-hover:bg-lamp group-hover:text-[#1b0f02]">
+                          <Icon name="arrowRight" size={13} className="transition-transform group-hover:translate-x-0.5" />
+                        </span>
                       </span>
                     </article>
                   </Reveal>
                 </li>
-              ))}
-            </ul>
-          </div>
+              );
+            })}
+          </ul>
         </div>
       </section>
 
-      {/* 03 · Ways to get involved */}
+      {/* 02 · Ways to get involved */}
       <section className="section relative overflow-hidden border-y border-line bg-bg2">
         <div className="wrap">
-          <SectionHead n="03" kicker={t.waysKicker[lang]} title={t.waysTitle[lang]} />
+          <SectionHead n="02"kicker={t.waysKicker[lang]} title={t.waysTitle[lang]} />
           <ul className="mt-10 grid gap-5 md:grid-cols-3">
             {t.ways.map((w, i) => (
               <li key={i}>
                 <Reveal delay={i * 120} className="h-full">
-                  <Lit href={href(lang, w.path)} className="group flex h-full flex-col rounded-4xl border border-line bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-lamp/50 hover:shadow-xl">
-                    <div className="flex items-start justify-between">
-                      <span className="grid h-14 w-14 place-items-center rounded-3xl bg-gradient-to-br from-lamp2 to-lamp text-[#1b0f02] shadow-lg shadow-lamp/20"><Icon name={w.icon} size={26} /></span>
-                      <span aria-hidden="true" className="text-5xl font-bold tabular-nums text-line">0{i + 1}</span>
+                  <Lit href={href(lang, w.path)} className="group flex h-full flex-col overflow-hidden rounded-4xl border border-line bg-card p-2 transition-all duration-300 hover:-translate-y-1 hover:border-lamp/50 hover:shadow-xl hover:shadow-lamp/10">
+                    {/* photo header, inset in the card */}
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-[1.6rem] bg-bg2">
+                      <Image src={w.image} alt="" fill sizes="(min-width: 768px) 24rem, 100vw" className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-105" />
+                      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
+                      <span aria-hidden="true" className="absolute right-3 top-3 rounded-full bg-black/40 px-3 py-1 text-xs font-bold tabular-nums text-white backdrop-blur-md">0{i + 1}</span>
                     </div>
-                    <h3 className="title mt-7 text-2xl">{w.title[lang]}</h3>
-                    <p className="mt-2 flex-1 text-muted">{w.text[lang]}</p>
-                    <span className="mt-7 inline-flex items-center gap-2 font-semibold text-lamp">
-                      {w.cta[lang]}
-                      <Icon name="arrowRight" size={18} className="transition-transform group-hover:translate-x-1" />
-                    </span>
+
+                    <div className="relative flex flex-1 flex-col px-5 pb-5 sm:px-6 sm:pb-6">
+                      {/* icon badge overlapping the photo edge */}
+                      <span className="-mt-7 grid h-14 w-14 place-items-center rounded-3xl border-4 border-card bg-gradient-to-br from-lamp2 to-lamp text-[#1b0f02] shadow-lg shadow-lamp/25 transition-transform duration-300 motion-safe:group-hover:-rotate-6">
+                        <Icon name={w.icon} size={24} />
+                      </span>
+                      <h3 className="title mt-4 text-2xl">{w.title[lang]}</h3>
+                      <p className="mt-2 flex-1 leading-relaxed text-muted">{w.text[lang]}</p>
+                      <span className="mt-6 flex items-center justify-between gap-3 border-t border-line pt-4 font-semibold text-lamp">
+                        {w.cta[lang]}
+                        <span aria-hidden="true" className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-lamp/40 transition-all duration-300 group-hover:border-lamp group-hover:bg-lamp group-hover:text-[#1b0f02]">
+                          <Icon name="arrowRight" size={16} className="transition-transform group-hover:translate-x-0.5" />
+                        </span>
+                      </span>
+                    </div>
                   </Lit>
                 </Reveal>
               </li>
@@ -197,14 +183,14 @@ export default async function CommunityPage({ params }: { params: Promise<{ lang
         </div>
       </section>
 
-      {/* 04 · Follow card */}
+      {/* 03 · Follow card */}
       <section className="wrap section">
         <div className="relative overflow-hidden rounded-5xl border border-line bg-card p-8 shadow-sm sm:p-12">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: "radial-gradient(60% 120% at 100% 0%, var(--glow), transparent 70%)" }} />
           <Wheel className="spin-slow pointer-events-none absolute -right-16 -top-16 h-72 w-72 text-lamp opacity-10" />
           <div className="relative grid items-center gap-8 lg:grid-cols-[1fr_auto]">
             <div>
-              <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-lamp"><span aria-hidden="true" className="h-px w-8 bg-lamp/60" />04 · {t.follow[lang]}</p>
+              <p className="flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.18em] text-lamp"><span aria-hidden="true" className="h-px w-8 bg-lamp/60" />03 · {t.follow[lang]}</p>
               <h2 className="title mt-4 max-w-xl text-3xl sm:text-4xl">{t.followText[lang]}</h2>
             </div>
             <div className="flex flex-wrap gap-3">
